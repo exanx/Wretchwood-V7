@@ -1,0 +1,6 @@
+{
+  "name": "Blacklake Tape 1986",
+  "description": "A first-person 1984 Sony Betamovie investigative horror experience set inside abandoned Wretchwood State Hospital as PI Blake Williams uncovers the 1978 Elizabeth Franklin cover-up, survives the demon Marbas, and exposes Dr. Aris Thorne's 1976-Delta crimes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

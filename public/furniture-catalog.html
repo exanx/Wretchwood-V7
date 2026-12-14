@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wretchwood State Hospital — Furniture, Items &amp; GLB Replacement Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fbf9f4;
+      --surface-alt: #ece8de;
+      --border: #d4cec0;
+      --text: #181c20;
+      --text-muted: #565e66;
+      --accent: #b45309;
+      --accent-soft: rgba(180, 83, 9, 0.12);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.12);
+      --blue: #0369a1;
+      --blue-soft: rgba(3, 105, 161, 0.12);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.12);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.12);
+    }
+
+    html.dark {
+      --bg: #080b0f;
+      --surface: #0f141b;
+      --surface-alt: #151c26;
+      --border: #232d3b;
+      --text: #e6edf3;
+      --text-muted: #8b98a8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.14);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text);
+      background: var(--surface-alt);
+    }
+
+    .nav-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.35);
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .topbar-action {
+      background: var(--accent);
+      color: #0b0e12;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .topbar-action:hover { opacity: 0.9; }
+
+    /* Container */
+    .container {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 24px 24px 72px;
+    }
+
+    /* Header Intro */
+    .hero-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      margin: 0;
+      max-width: 820px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .kpi-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-input:focus, .zone-select:focus {
+      border-color: var(--accent);
+    }
+
+    .zone-select {
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      min-width: 210px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .filter-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Panels / Views */
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* Category Blocks */
+    .cat-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cat-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .cat-count {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .cat-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: rgba(148, 163, 184, 0.04);
+    }
+
+    .num-cell {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent);
+      text-align: right;
+      white-space: nowrap;
+      width: 72px;
+    }
+
+    .item-name {
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .item-helper {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .zone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .zone-chip {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .zone-chip strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-shared { background: var(--blue-soft); color: var(--blue); border-color: rgba(56, 189, 248, 0.25); }
+    .badge-bespoke { background: var(--purple-soft); color: var(--purple); border-color: rgba(192, 132, 252, 0.25); }
+    .badge-interact { background: var(--green-soft); color: var(--green); border-color: rgba(52, 211, 153, 0.25); }
+    .badge-tier1 { background: var(--red-soft); color: var(--red); border-color: rgba(248, 113, 113, 0.25); }
+    .badge-tier2 { background: var(--accent-soft); color: var(--accent); border-color: rgba(245, 158, 11, 0.25); }
+    .badge-tier3 { background: var(--blue-soft); color: var(--blue); border-color: rgba(56, 189, 248, 0.25); }
+    .badge-tier4 { background: var(--purple-soft); color: var(--purple); border-color: rgba(192, 132, 252, 0.25); }
+
+    /* GLB Blueprint Spec Cards */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .spec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .spec-card h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-card p, .spec-card li {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .spec-card ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .spec-card li { margin-bottom: 6px; }
+
+    .spec-card strong, .spec-card code {
+      color: var(--text);
+    }
+
+    code {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      background: var(--surface-alt);
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    pre {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      margin: 10px 0 0;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .callout strong { color: var(--accent); }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .topbar { flex-wrap: wrap; padding: 10px 14px; }
+      .container { padding: 16px 14px 48px; }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Wretchwood State Hospital</span>
+      <span class="brand-tag mono">FURNITURE &amp; GLB SPEC</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Catalog views">
+      <button class="nav-tab active" data-view="inventory">1. Full Furniture &amp; Item Counts</button>
+      <button class="nav-tab" data-view="keyitems">2. Key Items (20) &amp; Held Tools</button>
+      <button class="nav-tab" data-view="glb-spec">3. Custom GLB Replacement Guide</button>
+      <button class="nav-tab" data-view="glb-manifest">4. Required GLB Asset Manifest</button>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn-secondary" href="/hospital-map.html">Premise Map</a>
+      <button id="themeToggle" class="topbar-action" type="button">Light Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-bar">
+      <div>
+        <h1 class="hero-title">Complete Procedural Asset Inventory &amp; Custom GLB Blueprint</h1>
+        <p class="hero-sub">
+          Audited directly from <span class="mono">src/game/worldBuilder.ts</span> across all 15 playable zones
+          (<span class="mono">1F</span>, <span class="mono">Inpatient</span>, <span class="mono">Forensic</span>, <span class="mono">Ward 01/02</span>, <span class="mono">Prison</span>, <span class="mono">Autopsy</span>, <span class="mono">B1</span>, <span class="mono">Mortuary</span>, <span class="mono">B1-East</span>, <span class="mono">2F</span>, <span class="mono">Mental Ward</span>, <span class="mono">3F</span>, <span class="mono">3F Quarters</span>, <span class="mono">3F Solarium</span>).
+        </p>
+      </div>
+    </div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- ================================================================
+         VIEW 1: COMPLETE FURNITURE & ITEM INVENTORY WITH COUNTS
+         ================================================================ -->
+    <section id="view-inventory" class="view-section active">
+      <div class="filter-bar">
+        <input id="invSearch" class="search-input" type="search" placeholder="Search furniture, props, room, or helper (e.g., bed, wheelchair, boiler, lamp, phone)..." />
+        <select id="zoneFilter" class="zone-select" aria-label="Filter by zone">
+          <option value="all">All 15 Zones (Full Game)</option>
+        </select>
+        <div class="pill-row" id="catFilters"></div>
+      </div>
+      <div id="inventoryContainer"></div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 2: KEY ITEMS & PLAYER HELD EQUIPMENT
+         ================================================================ -->
+    <section id="view-keyitems" class="view-section">
+      <div class="callout">
+        <strong>Collectible Key Items &amp; Player Equipment:</strong>
+        All <strong>20</strong> world-placed key items (<span class="mono">addKeyItemProp</span>) plus player-carried equipment
+        are listed below with exact zone, room, coordinates, and model archetype.
+      </div>
+      <div class="cat-section">
+        <div class="cat-header">
+          <div class="cat-title-wrap">
+            <h2 class="cat-title">All 20 Collectible Key Items</h2>
+            <span class="cat-count mono">20 Total</span>
+          </div>
+          <span class="cat-desc">13 Brass Keys · 2 Keycards · 2 Fuses · 1 Torch · 1 Crucifix · 1 Records Dossier</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Item ID / Display Name</th>
+                <th>Archetype</th>
+                <th>Zone</th>
+                <th>Exact Placement &amp; Coordinates</th>
+                <th>Gameplay Unlock / Purpose</th>
+              </tr>
+            </thead>
+            <tbody id="keyItemsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-header">
+          <div class="cat-title-wrap">
+            <h2 class="cat-title">Collectible Consumables, Notes &amp; Held Mechanics</h2>
+            <span class="cat-count mono">80 World Pickups</span>
+          </div>
+          <span class="cat-desc">43 Lore Notes · 37 NiCd Batteries · Player Camcorder / Torch / Crucifix</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item / Prop</th>
+                <th style="text-align:right">Count</th>
+                <th>Representation &amp; Replacement Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="item-name">Readable Lore Notes &amp; Logs</div>
+                  <div class="item-helper mono">addNoteProp</div>
+                </td>
+                <td class="num-cell mono">43</td>
+                <td>Clipboard / manila chart / letter sheets (<span class="mono">0.24 &times; 0.30m</span>) placed on desks, tables, nightstands, and crates across all 15 zones. Replace with 1 shared paper/clipboard GLB (<span class="mono">prop_lore_note.glb</span>) or 2–3 variants (folder, clipboard, loose sheet).</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="item-name">Betamovie NiCd Spare Battery Cells</div>
+                  <div class="item-helper mono">addBatteryProp</div>
+                </td>
+                <td class="num-cell mono">37</td>
+                <td>Yellow/black NiCd camcorder battery pack (<span class="mono">0.14 &times; 0.08 &times; 0.07m</span>) with subtle emissive status strip. Replace with <span class="mono">prop_nicd_battery.glb</span>.</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="item-name">Player Betamovie Camcorder / IR Illuminator / Heavy Torch / Crucifix</div>
+                  <div class="item-helper mono">GameEngine.ts</div>
+                </td>
+                <td class="num-cell mono">HUD / Light Rig</td>
+                <td>Currently implemented as camera-rigged <span class="mono">SpotLight</span> + <span class="mono">PointLight</span> + HUD VHS overlay (no 3D first-person viewmodel meshes). If you later add viewmodels, budget <span class="mono">vm_camcorder.glb</span>, <span class="mono">vm_heavy_torch.glb</span>, and <span class="mono">vm_crucifix.glb</span>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 3: CUSTOM GLB REPLACEMENT TECHNICAL GUIDE
+         ================================================================ -->
+    <section id="view-glb-spec" class="view-section">
+      <div class="callout">
+        <strong>Architecture Summary:</strong> Currently the entire hospital is built with procedural Three.js primitives
+        (<span class="mono">GLTFLoader</span> is not yet imported in <span class="mono">src/</span>). Replacing all
+        <strong>904+ furniture &amp; prop placements</strong> plus <strong>~142 bespoke room units</strong> only requires
+        approximately <strong>64 core reusable <code>.glb</code> models</strong> and <strong>24 optional hero/unique <code>.glb</code> models</strong>
+        via template caching and <span class="mono">clone(true)</span>.
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card">
+          <h3>1. Scale, Coordinate Axis &amp; Origin Pivots</h3>
+          <p>Every model must match <span class="mono">worldBuilder.ts</span> conventions verbatim so existing room placements and <span class="mono">rotY</span> angles drop in without offsets:</p>
+          <ul>
+            <li><strong>Units &amp; Axis:</strong> Right-handed <strong>Y-up</strong>, <strong>1.0 unit = 1.0 meter</strong>, baked scale <span class="mono">(1, 1, 1)</span> with zero unapplied transforms in Blender.</li>
+            <li><strong>Floor-Standing Furniture:</strong> Origin <span class="mono">(0, 0, 0)</span> at <strong>bottom-center</strong> (<span class="mono">y = 0</span> sits flush on the floor; bounding box <span class="mono">minY = 0</span>). Front of the asset must face <strong>+Z</strong>.</li>
+            <li><strong>Wall-Mounted Assets</strong> (Sinks, Urinals, Fire Cabinets, Corkboards, Framed Posters, Light Switches, Breaker/Fuse/Keypad): Origin at <strong>back mounting face <span class="mono">z = 0</span></strong>, vertically centered (<span class="mono">y = 0</span>) or floor-referenced if specified, protruding toward <strong>+Z</strong>.</li>
+            <li><strong>Tabletop / Surface Props</strong> (Phones, Bells, Typewriters, Magazines, Notes, Batteries, Key Items, Mayo Trays): Origin at <strong>bottom-center (<span class="mono">y = 0</span>)</strong> so placing at desk top <span class="mono">y = 0.83m</span> rests cleanly with zero floating.</li>
+            <li><strong>Tipped / Overturned Variants:</strong> Either export upright <span class="mono">chair.glb</span> / <span class="mono">gurney.glb</span> and apply tip rotations in code, or export dedicated damaged meshes (<span class="mono">chair_overturned.glb</span>, <span class="mono">gurney_tipped.glb</span>) whose bottom rests at <span class="mono">y = 0</span>.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card">
+          <h3>2. Named Sub-Nodes for Interactive &amp; Animated Parts</h3>
+          <p>Keep articulated parts as separate named child nodes inside the <code>.glb</code> hierarchy so Three.js can animate or toggle them by name:</p>
+          <ul>
+            <li><strong>Swinging Doors &amp; Cabinets:</strong> Nest movable leaf under <code>Hinge_Pivot</code> positioned on the hinge edge; child mesh named <code>Door_Leaf</code>, glass pane <code>Door_Glass</code>, handle <code>Handle</code>.</li>
+            <li><strong>Medical / ECG / EEG / CRT Displays:</strong> Isolate screen plane as <code>Screen_Face</code> with clean <code>[0, 1]</code> UVs so existing <span class="mono">createEcgTraceTexture()</span>, <span class="mono">createEegTraceTexture()</span>, and <span class="mono">createXrayLightboxTexture()</span> map cleanly.</li>
+            <li><strong>Posters, Banners, Boards &amp; Magazines:</strong> Keep printable face as <code>Art_Face</code> / <code>Cover_Face</code> with planar UVs; runtime asset overrides (<span class="mono">/assets/paintings/</span>, <span class="mono">/assets/posters/</span>, <span class="mono">/assets/magazines/</span>) bind directly to <code>Art_Face.material.map</code>.</li>
+            <li><strong>Switches, Breaker, Fuse Box, Keypad &amp; Generator:</strong> Include named nodes <code>Lever_Switch</code>, <code>Cabinet_Door</code>, <code>Fuse_Slot_0</code>, <code>Fuse_Slot_1</code>, and <code>Emissive_LED</code> so power/puzzle state swaps colors/rotations automatically.</li>
+            <li><strong>Marine Aquariums (3 units):</strong> Author outer mahogany cabinet + clear <code>Glass_Pane</code> in <code>hero_aquarium.glb</code>; keep animated bubbles driven by <span class="mono">InstancedMesh</span> + <span class="mono">SpotLight</span> in <span class="mono">worldBuilder.ts</span>.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card">
+          <h3>3. Colliders, Raycasts &amp; Displaceables</h3>
+          <p>Do <strong>not</strong> run per-triangle mesh collisions against detailed GLBs. Keep lightweight AABBs and interactable proxies:</p>
+          <ul>
+            <li><strong>AABB Footprints:</strong> Match each GLB's outer bounding box to the existing <span class="mono">colliders.push({ minX, maxX, minZ, maxZ })</span> footprints in Section 4 below—or embed a non-rendered helper cube named <code>Collider_Proxy</code> and strip/read its <span class="mono">Box3</span> at load time.</li>
+            <li><strong>Interactable Hitboxes:</strong> Keep <span class="mono">registerInteractable(...)</span> proxy boxes (<span class="mono">[w, h, d]</span>) around Notes, Batteries, Key Items, Switches, Breaker, Fuse Box, Keypad, Generator, and Doors so raycast prompts remain snappy regardless of thin mesh geometry.</li>
+            <li><strong>Displaceable Wheelchairs (14):</strong> Push the loaded <code>wheelchair.glb</code> root <span class="mono">THREE.Group</span> into <span class="mono">displaceableProps</span> so player collision nudging works identically.</li>
+            <li><strong>No Internal Invisible Backfaces:</strong> Make glass single-sided or properly depth-sorted (<span class="mono">transparent: true, depthWrite: false</span>) on incubators, fire cabinets, specimen jars, and aquariums.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card">
+          <h3>4. PBR Materials &amp; Night-Vision / VHS Shader Rules</h3>
+          <p>The game applies a retro Betamovie VHS post-process + IR night-vision gain. Calibrate GLB materials specifically for it:</p>
+          <ul>
+            <li><strong>Shader Target:</strong> Standard glTF 2.0 Metallic-Roughness PBR (maps to <span class="mono">THREE.MeshStandardMaterial</span>). Avoid KHR_materials_transmission (expensive extra render pass).</li>
+            <li><strong>Albedo Cap (Critical):</strong> Keep white/cream paint, hospital sheets, porcelain, and tile albedos <strong>&le; 0.72 linear (&le; #BDBDBD sRGB)</strong>. Pure white (<span class="mono">#FFFFFF</span>) blooms severely under the flashlight + IR gain pass.</li>
+            <li><strong>Texture Packing &amp; Color Space:</strong> Base Color (sRGB), Normal Map (OpenGL +Y tangent space, Linear), packed <strong>ORM</strong> (<span class="mono">R=AO, G=Roughness, B=Metallic</span>, Linear), Emissive (sRGB, dark off-state by default).</li>
+            <li><strong>Roughness Baselines:</strong> Plaster/matte wood <span class="mono">0.78–0.92</span>, brushed steel/porcelain <span class="mono">0.28–0.45</span>, waxed mahogany <span class="mono">0.45–0.62</span>, fabric/mattresses <span class="mono">0.88–0.96</span>.</li>
+            <li><strong>Emissive Restraint:</strong> Only LEDs, CRT traces, exit signs, incinerator embers, and lightbox glass should emit; keep intensity <span class="mono">0.25–0.9</span>.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card">
+          <h3>5. Polycount &amp; Texture Budgets</h3>
+          <p>Large zones (1F has 143 walls, 20 chairs, 15 desks, 90+ props) must maintain 60 FPS even on mid-tier GPUs / WebGL2:</p>
+          <ul>
+            <li><strong>Small Tabletop Props</strong> (phones, bells, batteries, keys, notes, jars, magazines): <strong>150 – 500 tris</strong>, <span class="mono">256&times;256</span> or <span class="mono">512&times;512</span> shared atlas.</li>
+            <li><strong>Standard Repeated Furniture</strong> (chairs, nightstands, desks, cabinets, benches, toilets, sinks): <strong>600 – 1,800 tris</strong>, <span class="mono">512&times;512</span> or <span class="mono">1024&times;1024</span> textures.</li>
+            <li><strong>Clinical Beds &amp; Rolling Carts</strong> (hospital beds, wheelchairs, ECG carts, X-ray lab): <strong>1,500 – 3,200 tris</strong>, <span class="mono">1024&times;1024</span> ORM + Albedo.</li>
+            <li><strong>Hero / Room-Unique Assets</strong> (generator, boilers, incinerator, mortuary freezer bank, X-ray gantry, ECT rig): <strong>2,500 – 6,000 tris</strong>, <span class="mono">1024&times;1024</span> (max <span class="mono">2048&times;2048</span>).</li>
+            <li><strong>Compression:</strong> Export with <strong>Draco</strong> mesh compression + <strong>WebP / KTX2</strong> textures; place assets in <span class="mono">public/assets/models/&lt;category&gt;/&lt;name&gt;.glb</span>.</li>
+          </ul>
+        </article>
+
+        <article class="spec-card">
+          <h3>6. Three.js Loader &amp; Memory Lifecycle Pitfall</h3>
+          <p>Do <strong>not</strong> load the same <code>.glb</code> 115 times for 115 chairs, and do <strong>not</strong> dispose cached GPU buffers on zone transitions:</p>
+          <pre>// src/game/modelRegistry.ts (recommended pattern)
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+
+// 1. Preload unique GLB templates once into a persistent cache:
+//    Map&lt;string, THREE.Group&gt; (shares BufferGeometry + Material across zones)
+// 2. When spawning in worldBuilder.ts:
+//    const inst = modelRegistry.instantiate('chair_wooden'); // uses .clone(true)
+//    inst.position.set(x, 0, z);
+//    inst.rotation.y = rotY;
+//    root.add(inst);
+// 3. CRITICAL: Do NOT pass shared template geometries/materials to track()!
+//    worldBuilder.ts calls disposables.forEach(d =&gt; d.dispose()) on zone exit.
+//    Only track() per-zone cloned Materials/CanvasTextures (posters, screens).</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         VIEW 4: DEDUPLICATED GLB ASSET MANIFEST
+         ================================================================ -->
+    <section id="view-glb-manifest" class="view-section">
+      <div class="filter-bar">
+        <input id="glbSearch" class="search-input" type="search" placeholder="Search GLB filename, tier, or target dimensions..." />
+        <div class="pill-row" id="tierFilters">
+          <button class="filter-btn active" data-tier="all">All Tiers (88 GLBs)</button>
+          <button class="filter-btn" data-tier="T1">Tier 1 — High Frequency Core (14)</button>
+          <button class="filter-btn" data-tier="T2">Tier 2 — Props &amp; Sanitary (28)</button>
+          <button class="filter-btn" data-tier="T3">Tier 3 — Industrial &amp; Detention (22)</button>
+          <button class="filter-btn" data-tier="T4">Tier 4 — Hero &amp; Room-Unique (24)</button>
+        </div>
+      </div>
+
+      <div class="cat-section">
+        <div class="cat-header">
+          <div class="cat-title-wrap">
+            <h2 class="cat-title">Recommended Custom GLB Asset Manifest</h2>
+            <span id="glbShownCount" class="cat-count mono">88 Unique GLBs</span>
+          </div>
+          <span class="cat-desc">Replaces all 904 shared placements + ~142 bespoke room units cleanly</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Suggested Path (<span class="mono">public/assets/models/...</span>)</th>
+                <th style="text-align:right">Replaces #</th>
+                <th>Target Bounds (W &times; D &times; H m)</th>
+                <th>Pivot</th>
+                <th>Poly Budget</th>
+                <th>Special Nodes / Rigging / Texture Slots</th>
+              </tr>
+            </thead>
+            <tbody id="glbManifestBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED INVENTORY DATA (Audited from src/game/worldBuilder.ts)
+    // =========================================================================
+    const ZONES = {
+      first_floor: '1F Core',
+      inpatient_wing: '1F Inpatient',
+      forensic_wing: '1F Forensic',
+      ward_01: '1F Ward 01',
+      ward_02: '1F Ward 02',
+      prison: '1F Prison',
+      autopsy: '1F Autopsy',
+      basement: 'B1 Boiler',
+      mortuary: 'B1 Mortuary',
+      basement_service: 'B1-East',
+      second_floor: '2F Admin/OB',
+      mental_ward: '2F Mental',
+      third_floor: '3F Exec',
+      third_floor_quarters: '3F Quarters',
+      third_floor_solarium: '3F Solarium'
+    };
+
+    const CATEGORIES = [
+      { id: 'all', label: 'All Categories' },
+      { id: 'seating_beds', label: 'Seating & Beds' },
+      { id: 'desks_tables', label: 'Desks, Tables & Counters' },
+      { id: 'storage_racks', label: 'Storage, Racks & Shelves' },
+      { id: 'clinical_carts', label: 'Clinical Carts & Devices' },
+      { id: 'sanitary', label: 'Sanitary & Plumbing' },
+      { id: 'industrial', label: 'Heavy Mechanical & Utility' },
+      { id: 'collectibles_decor', label: 'Collectibles, Decor & Media' },
+      { id: 'architectural_hw', label: 'Doors, Hardware & Signage' }
+    ];
+
+    /** @type {Array<{cat:string, name:string, helper:string, type:'shared'|'bespoke'|'interact', count:number, dims:string, zones:Record<string,number>, notes:string}>} */
+    const INVENTORY = [
+      // ---------------- SEATING & BEDS ----------------
+      {
+        cat: 'seating_beds',
+        name: 'Wooden / Office Chair',
+        helper: 'addChair',
+        type: 'shared',
+        count: 115,
+        dims: '0.54 × 0.54 × 0.90m',
+        zones: { first_floor: 20, inpatient_wing: 16, forensic_wing: 6, ward_02: 1, prison: 1, autopsy: 1, mortuary: 1, basement_service: 4, second_floor: 10, mental_ward: 5, third_floor: 21, third_floor_quarters: 23, third_floor_solarium: 6 },
+        notes: '4 tapered legs, seat pan, 2 back stiles, top slat.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Hospital Patient Bed',
+        helper: 'addHospitalBed',
+        type: 'shared',
+        count: 82,
+        dims: '1.10 × 2.15 × 0.95m',
+        zones: { first_floor: 4, inpatient_wing: 18, forensic_wing: 8, ward_01: 8, ward_02: 8, basement_service: 2, second_floor: 1, mental_ward: 6, third_floor_quarters: 27 },
+        notes: 'Tubular steel frame, headboard/footboard, mattress, folded blanket (messy variant flag).'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Bedside Nightstand (w/ Pitcher & Chart)',
+        helper: 'addNightstand',
+        type: 'shared',
+        count: 64,
+        dims: '0.52 × 0.52 × 0.76m',
+        zones: { inpatient_wing: 17, ward_01: 8, ward_02: 8, mental_ward: 2, third_floor: 2, third_floor_quarters: 27 },
+        notes: 'Door/drawer wood cabinet with stainless water pitcher & clipboard chart on top.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Fold-Down Auditorium Lecture Chair',
+        helper: 'inline seatG (4 tiers × 12)',
+        type: 'bespoke',
+        count: 48,
+        dims: '0.68 × 0.60 × 0.96m',
+        zones: { third_floor_solarium: 48 },
+        notes: 'Crimson velvet seat/back, mahogany end standards & armrests, right-hand writing tablet.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Waiting Bench / Chapel Pew',
+        helper: 'addWaitingBench',
+        type: 'shared',
+        count: 37,
+        dims: '1.50–2.80 × 0.62 × 0.88m',
+        zones: { first_floor: 12, inpatient_wing: 5, forensic_wing: 1, basement_service: 1, second_floor: 5, mental_ward: 2, third_floor: 6, third_floor_quarters: 4, third_floor_solarium: 1 },
+        notes: 'Parametric length (default 2.0m). Used as chapel pews in 3F Chapel (4× 1.8m) and waiting benches elsewhere.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Overturned / Knocked Chair',
+        helper: 'addOverturnedChair',
+        type: 'shared',
+        count: 32,
+        dims: '0.62 × 0.88 × 0.54m',
+        zones: { first_floor: 3, inpatient_wing: 6, forensic_wing: 1, ward_01: 1, ward_02: 1, prison: 2, autopsy: 1, mortuary: 1, basement_service: 1, second_floor: 3, mental_ward: 3, third_floor: 3, third_floor_quarters: 4, third_floor_solarium: 2 },
+        notes: 'Toppled wooden chair tilted on its side/back as environmental disturbance clutter.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Psychiatric Plinth Bed (w/ Restraints)',
+        helper: 'addPsychiatricBed',
+        type: 'shared',
+        count: 7,
+        dims: '1.08 × 2.08 × 0.72m',
+        zones: { second_floor: 1, mental_ward: 6 },
+        notes: 'Bolted steel plinth, stained mattress, cobalt/teal blanket, brass D-rings & leather restraint straps.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Concrete Prisoner Bunk (w/ Pad & Pillow)',
+        helper: 'inline bunk (Cells 1–4, 6–8)',
+        type: 'bespoke',
+        count: 7,
+        dims: '0.88 × 1.98 × 0.62m',
+        zones: { prison: 7 },
+        notes: 'Cast concrete block base topped with thin grey pad & pillow inside detention cells.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Newborn Nursery Incubator Bassinet / Crib',
+        helper: 'inline crib 1–4',
+        type: 'bespoke',
+        count: 4,
+        dims: '0.96 × 0.62 × 1.24m',
+        zones: { second_floor: 4 },
+        notes: 'Stainless wheeled base, clear acrylic bassinet tub, mattress, curved glass canopy (Crib 4 skewed/stained).'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Changing Bench / Vanity Stool',
+        helper: 'inline benches & stools',
+        type: 'bespoke',
+        count: 5,
+        dims: '1.72–2.2 × 0.44m (bench) / Ø0.36m (stool)',
+        zones: { first_floor: 1, ward_02: 3, mental_ward: 1 },
+        notes: 'Doctors’ Lounge oak changing bench (1), Ward 02 stall bench + 2 round vanity stools (3), Mental Ward changing bench w/ folded garments (1).'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Tufted Leather Lounge Sofa',
+        helper: 'addLoungeSofa',
+        type: 'shared',
+        count: 2,
+        dims: '2.10–2.45 × 0.92 × 0.82m',
+        zones: { first_floor: 2 },
+        notes: 'L-shaped oxblood leather tufted sofas in 1F Doctors’ Lounge (2.45m north + 2.10m west).'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'Superintendent’s Master Bed & Headboard',
+        helper: 'inline mBedFrame',
+        type: 'bespoke',
+        count: 1,
+        dims: '1.76 × 2.15 × 1.28m',
+        zones: { third_floor: 1 },
+        notes: 'Double mahogany frame, linen mattress, crimson velvet quilt, tall mahogany headboard.'
+      },
+      {
+        cat: 'seating_beds',
+        name: 'EEG Restraint Chair',
+        helper: 'inline eegChair',
+        type: 'bespoke',
+        count: 1,
+        dims: '0.72 × 0.78 × 1.54m',
+        zones: { second_floor: 1 },
+        notes: 'Pedestal steel base, padded dark seat & tall restraint backrest in EEG Exam Bay 207.'
+      },
+
+      // ---------------- DESKS, TABLES & COUNTERS ----------------
+      {
+        cat: 'desks_tables',
+        name: 'Standard Office / Nursing Desk (w/ Brass Lamp)',
+        helper: 'addDesk',
+        type: 'shared',
+        count: 72,
+        dims: '1.50 × 0.78 × 0.82m',
+        zones: { first_floor: 15, inpatient_wing: 7, forensic_wing: 5, ward_01: 1, ward_02: 1, prison: 3, autopsy: 1, basement: 1, mortuary: 2, basement_service: 3, second_floor: 10, mental_ward: 6, third_floor: 4, third_floor_quarters: 12, third_floor_solarium: 1 },
+        notes: 'Dual-pedestal wooden desk with blotter/paper stack and optional brass banker/cone lamp.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Stainless Steel Autopsy / Prep Table',
+        helper: 'addStainlessTable',
+        type: 'shared',
+        count: 16,
+        dims: '1.96 × 0.92 × 0.88m',
+        zones: { first_floor: 1, forensic_wing: 5, autopsy: 2, basement: 1, mortuary: 6, third_floor_quarters: 1 },
+        notes: 'Brushed stainless surgical/mortuary/kitchen prep table with 4 tubular legs & lower brace.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Clinical Examination Couch (w/ Paper Roll & Step Stool)',
+        helper: 'addExamCouch',
+        type: 'shared',
+        count: 8,
+        dims: '0.82 × 1.92 × 0.78m',
+        zones: { first_floor: 6, second_floor: 2 },
+        notes: 'Steel-legged padded vinyl exam table, raised headrest, white paper roll dispenser & step stool.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Bolted Psychiatric Cell Desk & Swivel Stool',
+        helper: 'addBoltedCellDesk',
+        type: 'shared',
+        count: 6,
+        dims: '0.86 × 0.48 × 0.75m',
+        zones: { mental_ward: 6 },
+        notes: 'Wall/floor-bolted steel desk with integrated stool, optional food tray, cup & folded linen.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Staff Canteen Mess Tables',
+        helper: 'inline mTbl',
+        type: 'bespoke',
+        count: 4,
+        dims: '1.50 × 1.00 × 0.76m',
+        zones: { third_floor_quarters: 4 },
+        notes: '4 dining tables inside 3F Staff Canteen paired with 8 chairs.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Reception, Triage, Pharmacy & Pantry Counters',
+        helper: 'addTriageTellerWindow (3) + inline (7)',
+        type: 'bespoke',
+        count: 10,
+        dims: '1.8–4.2 × 0.72 × 1.04m',
+        zones: { first_floor: 5, ward_02: 1, basement_service: 1, second_floor: 1, third_floor: 1, third_floor_solarium: 1 },
+        notes: '1F Lobby Triage Teller Windows (3), 1F Pharmacy Window, 1F Doctors’ Lounge Pantry Counter w/ Coffee Urn, 2F Lobby Counter, 3F Concierge Desk, 3F Pharmacy Counter, B1-E Break Counter w/ Coffee Urn, Ward 02 Vanity Counter.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Coffee & Round Lounge Side Tables',
+        helper: 'inline coffeeTbl / audSideTbl',
+        type: 'bespoke',
+        count: 4,
+        dims: '1.2–1.5 × 0.75 × 0.44m (or Ø1.16m)',
+        zones: { first_floor: 1, inpatient_wing: 1, third_floor_quarters: 1, third_floor_solarium: 1 },
+        notes: 'Doctors’ Lounge walnut coffee table, Inpatient Family Lounge mahogany coffee table, 3F Physicians’ Lounge coffee table, Auditorium Foyer round side table.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Occupational Therapy Craft & Laundry Folding Tables',
+        helper: 'inline craftTbl / laundryTbl',
+        type: 'bespoke',
+        count: 4,
+        dims: '2.1–2.6 × 0.96–1.15 × 0.76–0.86m',
+        zones: { basement: 2, third_floor_solarium: 2 },
+        notes: '2 oak craft tables in 3F OT-308 and 2 stainless linen folding tables (with folded linen stacks) in B1 Laundry.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Mechanic Workbenches w/ Bench Vise',
+        helper: 'inline shopBench',
+        type: 'bespoke',
+        count: 2,
+        dims: '2.40 × 0.86 × 0.88m',
+        zones: { first_floor: 1, basement: 1 },
+        notes: 'Heavy timber shop workbench with cast-iron bench vise in 1F Power Plant & B1 Maintenance Vault.'
+      },
+      {
+        cat: 'desks_tables',
+        name: 'Executive, Surgical & Ceremonial Specialty Tables',
+        helper: 'inline bespoke',
+        type: 'bespoke',
+        count: 8,
+        dims: '1.05–4.40m',
+        zones: { prison: 1, mental_ward: 1, third_floor: 4, third_floor_solarium: 2 },
+        notes: 'Prison Solitary Restraint Slab (4 cuffs), Mental Ward ECT Table (3 straps), 3F Boardroom 4.4m Table, 3F Library 3.4m Reading Table (w/ 2 banker lamps), 3F Supt. Parlor Table, 3F Chapel Altar Dais & Table, Auditorium Stage Panel Table, Speaker Lectern w/ Mic.'
+      },
+
+      // ---------------- STORAGE, RACKS & SHELVES ----------------
+      {
+        cat: 'storage_racks',
+        name: 'Glass-Front Medical Supply Cabinet',
+        helper: 'addMedicalCabinet',
+        type: 'shared',
+        count: 38,
+        dims: '1.04 × 0.44 × 1.88m',
+        zones: { first_floor: 9, inpatient_wing: 9, forensic_wing: 3, ward_01: 1, ward_02: 1, prison: 2, autopsy: 2, mortuary: 3, second_floor: 3, mental_ward: 2, third_floor_quarters: 3 },
+        notes: 'Enamel steel upper glass display cabinet w/ interior bottles & lower double solid doors.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Floor-to-Ceiling Supply Shelving Unit',
+        helper: 'addFloorToCeilingShelves',
+        type: 'shared',
+        count: 34,
+        dims: '2.10–6.20 × 0.54 × 2.60–3.00m',
+        zones: { first_floor: 5, inpatient_wing: 1, forensic_wing: 1, autopsy: 1, basement: 1, mortuary: 4, second_floor: 4, mental_ward: 3, third_floor: 6, third_floor_quarters: 5, third_floor_solarium: 3 },
+        notes: '6-tier heavy-duty steel uprights populated with color-coded medical cartons, folders & book spines (varies by length).'
+      },
+      {
+        cat: 'storage_racks',
+        name: '4-Drawer Steel Filing Cabinet',
+        helper: 'addFilingCabinet',
+        type: 'shared',
+        count: 30,
+        dims: '0.52 × 0.64 × 1.38m',
+        zones: { first_floor: 7, inpatient_wing: 1, forensic_wing: 2, prison: 2, autopsy: 1, basement_service: 2, second_floor: 5, mental_ward: 3, third_floor: 2, third_floor_quarters: 5 },
+        notes: 'Olive/slate 4-drawer vertical filing cabinet with brass label holders & drawer pulls.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Specimen Jar Shelving Rack',
+        helper: 'addSpecimenShelf',
+        type: 'shared',
+        count: 14,
+        dims: '1.35 × 0.42 × 1.95m',
+        zones: { forensic_wing: 5, autopsy: 3, mortuary: 5, basement_service: 1 },
+        notes: '4-tier steel rack holding tinted glass specimen jars with cork/brass lids.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Wooden Pallet & Supply Crate Stack',
+        helper: 'addPalletCrateStack',
+        type: 'shared',
+        count: 13,
+        dims: '1.22 × 1.05 × 0.68–1.28m',
+        zones: { mortuary: 3, basement_service: 9, third_floor_solarium: 1 },
+        notes: 'Slatted timber pallet with 1–2 tiers of stenciled wooden/cream/teal crates.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Industrial Pallet / Banker-Box Rack',
+        helper: 'addIndustrialRack',
+        type: 'shared',
+        count: 12,
+        dims: '3.20–5.40 × 0.88 × 2.40m',
+        zones: { mortuary: 4, basement_service: 6, third_floor_solarium: 2 },
+        notes: '3-tier steel warehouse racking with galvanized shelves and optional archive banker boxes.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Mortuary 3×3 Cold-Storage Cadaver Freezer Bank',
+        helper: 'addMortuaryFreezerBank',
+        type: 'shared',
+        count: 3,
+        dims: '3.60 × 0.90 × 2.75m',
+        zones: { mortuary: 3 },
+        notes: '27 total stainless freezer doors across 3 banks (9 bays each) w/ latch handles & frosted tag frames.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Staff / Physician Lockers & Bedroom Dresser',
+        helper: 'inline locker groups',
+        type: 'bespoke',
+        count: 4,
+        dims: '0.62–3.80 × 0.56 × 1.96m',
+        zones: { first_floor: 2, basement_service: 1, third_floor: 1 },
+        notes: '1F Locker B-12 2-bay steel locker (open door), 1F Doctors’ Lounge 6-unit louvered oak locker bank, B1-E Break 6-unit steel locker bank, 3F Supt. Master Bedroom mahogany dresser.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Wall Pigeonhole Chart / Mail Rack',
+        helper: 'addPigeonholeRack',
+        type: 'shared',
+        count: 2,
+        dims: '2.20–2.40 × 0.34 × 2.10m',
+        zones: { second_floor: 1, mental_ward: 1 },
+        notes: 'Wooden cubby/slot organizer stocked with patient record folders.'
+      },
+      {
+        cat: 'storage_racks',
+        name: 'Refrigerators, Safe, Kitchenette & O2 Tank Racks',
+        helper: 'inline bespoke',
+        type: 'bespoke',
+        count: 9,
+        dims: '0.76–2.10m',
+        zones: { first_floor: 1, inpatient_wing: 2, forensic_wing: 3, basement_service: 1, third_floor: 2 },
+        notes: 'Forensic Blood Bank Plasma Refrigerators (3), Med Storage Dial Safe (1), 3F Supt. Kitchenette Fridge & Stove (2), Inpatient ISO-12 Dual O2 Cylinders (2), B1-E 6-Cylinder O2 Manifold Rack (1).'
+      },
+
+      // ---------------- CLINICAL CARTS & DEVICES ----------------
+      {
+        cat: 'clinical_carts',
+        name: 'Privacy Curtain Divider & Ceiling Track',
+        helper: 'addPrivacyCurtainDivider (+2 crooked)',
+        type: 'shared',
+        count: 49,
+        dims: '1.40–3.20 × 0.08 × 2.52m',
+        zones: { first_floor: 5, inpatient_wing: 13, forensic_wing: 4, ward_01: 8, ward_02: 8, second_floor: 1, mental_ward: 4, third_floor_quarters: 6 },
+        notes: 'Suspended steel track rod & pleated hospital fabric drape (includes 2 crooked inline curtains in Ward 02 & Ward 2A).'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Mobile IV Drip Stand',
+        helper: 'addIvStand',
+        type: 'shared',
+        count: 34,
+        dims: '0.48 × 0.48 × 1.88m',
+        zones: { first_floor: 2, inpatient_wing: 11, forensic_wing: 8, ward_01: 3, ward_02: 3, autopsy: 1, second_floor: 2, mental_ward: 4 },
+        notes: '5-caster chrome tripod/star base, telescoping stainless pole, dual top hooks & hanging saline bag.'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Manual Folding Wheelchair (Displaceable)',
+        helper: 'addWheelchair',
+        type: 'shared',
+        count: 14,
+        dims: '0.68 × 0.92 × 0.96m',
+        zones: { first_floor: 3, inpatient_wing: 4, ward_01: 1, ward_02: 1, basement_service: 2, second_floor: 1, mental_ward: 2 },
+        notes: 'Registered in displaceableProps (nudges slightly when player brushes past).'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Mayo Surgical Instrument Tray Stand',
+        helper: 'addMayoInstrumentTray',
+        type: 'shared',
+        count: 14,
+        dims: '0.58 × 0.44 × 0.96m',
+        zones: { first_floor: 1, forensic_wing: 2, autopsy: 2, basement: 1, mortuary: 5, second_floor: 2, mental_ward: 1 },
+        notes: 'U-base mobile stand with stainless surgical tray holding forceps, scalpels & gauze.'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Stainless Diagnostic Supply Trolley',
+        helper: 'addDiagnosticTrolley',
+        type: 'shared',
+        count: 13,
+        dims: '0.86 × 0.52 × 0.92m',
+        zones: { first_floor: 7, inpatient_wing: 2, forensic_wing: 3, mental_ward: 1 },
+        notes: 'Two-tier wheeled stainless cart carrying medicine trays, bottles & bandage boxes.'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Mobile ECG Monitor Cart (Emissive CRT)',
+        helper: 'addEcgCart',
+        type: 'shared',
+        count: 13,
+        dims: '0.64 × 0.56 × 1.24m',
+        zones: { first_floor: 3, forensic_wing: 7, autopsy: 1, second_floor: 2 },
+        notes: 'Rolling cart topped by cathode-ray heart monitor with live emissive ECG waveform texture.'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Tipped / Overturned Patient Gurney',
+        helper: 'addTippedGurney',
+        type: 'shared',
+        count: 13,
+        dims: '1.96 × 0.88 × 0.78m',
+        zones: { first_floor: 1, autopsy: 1, mortuary: 5, basement_service: 3, mental_ward: 1, third_floor_quarters: 1, third_floor_solarium: 1 },
+        notes: 'Rolled-over wheeled stretcher with side rails angled on the floor.'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Steel Sack / Hand Truck',
+        helper: 'addHandTruck (+1F Med)',
+        type: 'shared',
+        count: 3,
+        dims: '0.48 × 0.52 × 1.18m',
+        zones: { first_floor: 1, basement_service: 2 },
+        notes: '2 dark metal hand trucks in B1-E Receiving Bay + 1 red hand truck in 1F Medicine Storage.'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Wall X-Ray View Lightboxes & Medical Charts',
+        helper: 'inline lightboxes & charts',
+        type: 'bespoke',
+        count: 15,
+        dims: '0.60–1.48 × 0.08 × 0.82–0.98m',
+        zones: { first_floor: 9, forensic_wing: 4, autopsy: 2 },
+        notes: 'X-Ray illuminated wall boxes (Doctors’ Lounge, Blood Lab, Dr2, Forensic x2, Autopsy x2 = 7), Doctor Diplomas (4), Snellen Eye Charts (2), Anatomical & Cardiology Charts (2).'
+      },
+      {
+        cat: 'clinical_carts',
+        name: 'Specialty Diagnostic, Lab & Lecture Hardware',
+        helper: 'inline bespoke',
+        type: 'bespoke',
+        count: 10,
+        dims: '0.56–3.40m',
+        zones: { forensic_wing: 3, prison: 1, basement_service: 1, second_floor: 2, mental_ward: 2, third_floor_solarium: 2 },
+        notes: 'Forensic Overhead X-Ray Gantry + Lead Shield + Centrifuge/Microscope + ICU Telemetry CRT (3), Prison 3-Screen CRT Bank (1), B1-E Microfilm Reader (1), 2F EEG Console & Rorschach Boards (2), Mental Ward Dayroom CRT TV & Electroshock Cart (2), Auditorium 16mm Slide Projector Cart & Pit Demo Gurney (2).'
+      },
+
+      // ---------------- SANITARY & PLUMBING ----------------
+      {
+        cat: 'sanitary',
+        name: 'Wall Sink w/ Framed Mirror',
+        helper: 'addSinkWithMirror',
+        type: 'shared',
+        count: 41,
+        dims: '0.64 × 0.48 × 1.80m',
+        zones: { first_floor: 4, inpatient_wing: 7, forensic_wing: 3, ward_01: 3, ward_02: 3, prison: 3, basement: 2, mortuary: 4, second_floor: 3, mental_ward: 6, third_floor: 1, third_floor_quarters: 2 },
+        notes: 'Porcelain basin, gooseneck chrome faucet, dual tap handles, P-trap & reflective glass mirror.'
+      },
+      {
+        cat: 'sanitary',
+        name: 'Porcelain Flush Toilet',
+        helper: 'addBathroomFixture',
+        type: 'shared',
+        count: 24,
+        dims: '0.46 × 0.68 × 0.82m',
+        zones: { first_floor: 4, inpatient_wing: 6, ward_01: 3, ward_02: 3, prison: 3, mental_ward: 2, third_floor: 1, third_floor_quarters: 2 },
+        notes: 'Porcelain bowl, rear cistern tank, seat ring & chrome flush lever.'
+      },
+      {
+        cat: 'sanitary',
+        name: 'Cast-Iron Patient Bathtub & Side Utility Sinks',
+        helper: 'addBathTubAndSinks',
+        type: 'shared',
+        count: 11,
+        dims: '1.78 × 0.84 × 0.64m',
+        zones: { ward_01: 2, ward_02: 2, prison: 2, mental_ward: 3, third_floor: 1, third_floor_quarters: 1 },
+        notes: 'Deep enamel tub with brass/chrome faucet valves & drain (Hydrotherapy bays in Mental Ward).'
+      },
+      {
+        cat: 'sanitary',
+        name: 'Prison Cell Steel Toilet-Sink Combo',
+        helper: 'addCellComboFixture',
+        type: 'shared',
+        count: 8,
+        dims: '0.54 × 0.72 × 0.94m',
+        zones: { prison: 8 },
+        notes: 'One-piece tamper-proof brushed steel prison sanitary unit inside Cells 1–8.'
+      },
+      {
+        cat: 'sanitary',
+        name: 'Anti-Ligature Seclusion Sanitary Unit',
+        helper: 'addSeclusionSanitaryUnit',
+        type: 'shared',
+        count: 6,
+        dims: '0.56 × 0.68 × 0.92m',
+        zones: { mental_ward: 6 },
+        notes: 'Anti-ligature sloped-top stainless toilet/basin fixture bolted inside Seclusion Cells 2B-1..6.'
+      },
+      {
+        cat: 'sanitary',
+        name: 'Porcelain Wall-Hung Male Urinal',
+        helper: 'addMaleUrinal',
+        type: 'shared',
+        count: 6,
+        dims: '0.42 × 0.36 × 0.88m',
+        zones: { first_floor: 1, ward_01: 3, mental_ward: 2 },
+        notes: 'Fluted porcelain basin with chrome flushometer pipe & top valve.'
+      },
+      {
+        cat: 'sanitary',
+        name: 'Sanitary & Clinical Scrub Specials',
+        helper: 'inline bespoke',
+        type: 'bespoke',
+        count: 6,
+        dims: '0.3–4.9m',
+        zones: { first_floor: 1, autopsy: 1, ward_02: 1, mental_ward: 2, inpatient_wing: 1 },
+        notes: '1F Bottled Water Cooler, Autopsy Triple Surgical Scrub Sink Bank, Ward 02 & Mental Ward Sanitary Bins (2), Mental Ward 3-Head Wet Shower Bay, Inpatient Physical Therapy Parallel Bars & Floor Mats.'
+      },
+
+      // ---------------- HEAVY MECHANICAL & UTILITY ----------------
+      {
+        cat: 'industrial',
+        name: 'Steel Chemical / Solvent Drum',
+        helper: 'addSteelDrum',
+        type: 'shared',
+        count: 9,
+        dims: 'Ø0.58 × 0.88m',
+        zones: { mortuary: 4, basement_service: 5 },
+        notes: 'Ribbed 55-gallon steel drum in cobalt, hazard red, or dark charcoal.'
+      },
+      {
+        cat: 'industrial',
+        name: 'Electrical Switchgear Cabinets & Step-Down Transformers',
+        helper: 'inline electrical plants',
+        type: 'bespoke',
+        count: 9,
+        dims: '1.36–2.10 × 0.86–1.32 × 1.68–2.38m',
+        zones: { first_floor: 4, basement_service: 5 },
+        notes: '3 Switchgear + 1 Transformer (+ Battery Inverter Rack & Twin Diesel Tanks) in 1F Power Plant; 4 Switchgear + 1 Transformer in B1-E Switchgear Annex.'
+      },
+      {
+        cat: 'industrial',
+        name: 'Commercial Stainless Drum Washers & Linen Chute Bay',
+        helper: 'inline laundry',
+        type: 'bespoke',
+        count: 7,
+        dims: '1.38 × 1.18 × 1.62m (washer)',
+        zones: { basement: 7 },
+        notes: '4 front-loading stainless drum extractors w/ glass portholes + 1 overhead linen chute shaft + 2 rolling canvas carts.'
+      },
+      {
+        cat: 'industrial',
+        name: 'Heavy Steam Boilers, Surge Tank & Incinerator Plant',
+        helper: 'inline boiler plant',
+        type: 'bespoke',
+        count: 6,
+        dims: '2.5–3.4m',
+        zones: { basement: 6 },
+        notes: '2 heavy iron steam boilers, 1 condensate surge tank w/ twin feedwater pumps, 1 brick clinical incinerator w/ glowing embers & chimney, 1 rolling ash cart, 1 sump pit w/ pumps.'
+      },
+      {
+        cat: 'industrial',
+        name: 'Backup Diesel Generator (Interactive)',
+        helper: 'addBackupGenerator',
+        type: 'interact',
+        count: 1,
+        dims: '2.10 × 1.40 × 1.72m',
+        zones: { first_floor: 1 },
+        notes: 'Hero interactive machine: twin yellow/metal engine blocks, radiator grille, exhaust stack, start lever & status LEDs.'
+      },
+      {
+        cat: 'industrial',
+        name: 'Elevator Machine Room Hoist Motors & Relay Bank',
+        helper: 'inline 3F machine room',
+        type: 'bespoke',
+        count: 3,
+        dims: '1.4–3.8m',
+        zones: { third_floor: 3 },
+        notes: '2 cast-iron traction hoist motors w/ grooved steel cable drums + 1 3.8m relay control cabinet bank.'
+      },
+      {
+        cat: 'industrial',
+        name: 'Mortuary Overhead Body-Hoist Track, Ash Chute & B1-E Sump/Fume Hood',
+        helper: 'inline mortuary / B1-E',
+        type: 'bespoke',
+        count: 5,
+        dims: '1.8–3.4m',
+        zones: { mortuary: 3, basement_service: 2 },
+        notes: 'Mortuary ceiling I-beam track + 3 chain spreaders, Open shrouded cadaver tray, Sealed bone-ash chute & grate; B1-E flooded sump twin submersible pumps & Chemical fume hood.'
+      },
+
+      // ---------------- COLLECTIBLES, DECOR & MEDIA ----------------
+      {
+        cat: 'collectibles_decor',
+        name: 'Framed Paintings & Clinical Posters',
+        helper: 'addFramedPoster',
+        type: 'shared',
+        count: 93,
+        dims: '0.76 × 0.04 × 1.02m',
+        zones: { first_floor: 12, inpatient_wing: 11, forensic_wing: 1, ward_01: 2, ward_02: 2, mortuary: 12, third_floor: 20, third_floor_quarters: 25, third_floor_solarium: 8 },
+        notes: 'Mahogany/wood/metal frame with replaceable /assets/paintings/paintingXX.jpg texture plane (portrait or landscape).'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Vintage Glamour & Medical Magazines (107 Meshes)',
+        helper: 'addMagazineProp',
+        type: 'shared',
+        count: 90,
+        dims: '0.24 × 0.31 × 0.012m',
+        zones: { first_floor: 11, inpatient_wing: 14, ward_01: 4, ward_02: 4, second_floor: 9, mental_ward: 8, third_floor: 10, third_floor_quarters: 28, third_floor_solarium: 2 },
+        notes: '90 placements (73 single + 17 double-stacked = 107 magazine meshes total). Issues 01–12 restricted to staff/patient quarters; 13–25 in common rooms.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Readable Lore Notes & Logs (Collectible)',
+        helper: 'addNoteProp',
+        type: 'interact',
+        count: 43,
+        dims: '0.24 × 0.30 × 0.015m',
+        zones: { first_floor: 5, inpatient_wing: 1, forensic_wing: 1, ward_01: 1, ward_02: 2, prison: 1, autopsy: 2, basement: 3, mortuary: 2, basement_service: 2, second_floor: 8, mental_ward: 2, third_floor: 6, third_floor_quarters: 3, third_floor_solarium: 4 },
+        notes: 'Interactive lore pickup; hides on collection.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Betamovie NiCd Spare Batteries (Collectible)',
+        helper: 'addBatteryProp',
+        type: 'interact',
+        count: 37,
+        dims: '0.14 × 0.08 × 0.07m',
+        zones: { first_floor: 5, inpatient_wing: 2, forensic_wing: 2, ward_01: 1, ward_02: 1, prison: 1, autopsy: 1, basement: 1, mortuary: 3, basement_service: 3, second_floor: 4, mental_ward: 4, third_floor: 4, third_floor_quarters: 3, third_floor_solarium: 2 },
+        notes: 'Restores +1 spare NiCd cell on pickup.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Desk Rotary Telephones',
+        helper: 'addRotaryPhone',
+        type: 'shared',
+        count: 29,
+        dims: '0.22 × 0.24 × 0.16m',
+        zones: { first_floor: 10, inpatient_wing: 2, forensic_wing: 4, prison: 1, autopsy: 1, basement_service: 1, second_floor: 2, mental_ward: 2, third_floor: 3, third_floor_quarters: 3 },
+        notes: '1970s/80s black Bakelite cradle phone with slanted dial face & coiled handset.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Wall-Glued Unframed Torn Posters',
+        helper: 'addWallGluedPoster',
+        type: 'shared',
+        count: 24,
+        dims: '0.68 × 0.01 × 0.96m',
+        zones: { third_floor_quarters: 24 },
+        notes: 'Alpha-transparent glued wall pinups/posters inside 3F Resident Staff Bunk Rooms 301–304 & 315–320.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Collectible Key Items (Keys, Cards, Fuses, Torch, Crucifix, Dossier)',
+        helper: 'addKeyItemProp',
+        type: 'interact',
+        count: 20,
+        dims: '0.12–0.32m',
+        zones: { first_floor: 9, inpatient_wing: 1, ward_01: 1, ward_02: 1, prison: 1, autopsy: 2, mortuary: 2, second_floor: 1, third_floor: 2 },
+        notes: '6 distinct geometry archetypes: brass_key (13), keycard (2), fuse (2), torch (1), crucifix (1), records (1).'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Sand-Top Urn Trash Bins',
+        helper: 'addTrashBin (17) + addFBin (3)',
+        type: 'shared',
+        count: 20,
+        dims: 'Ø0.34 × 0.62m',
+        zones: { first_floor: 9, inpatient_wing: 8, forensic_wing: 3 },
+        notes: 'Brushed steel cylindrical waste bin with dark metal ashtray rim & sand insert.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Corkboards, Chalkboards & Notice Boards',
+        helper: 'addCustomizableBoard (17 total; 14 corkboards)',
+        type: 'shared',
+        count: 17,
+        dims: '0.36–1.86 × 0.04 × 0.45–1.12m',
+        zones: { first_floor: 6, inpatient_wing: 1, forensic_wing: 2, prison: 2, autopsy: 2, basement_service: 1, second_floor: 1, third_floor_quarters: 1, third_floor_solarium: 1 },
+        notes: '14 framed pinned corkboards + 2 framed chalkboards w/ tray (1F Dr3 & Autopsy) + 1 unframed notice (1F Utility).'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Standing Hospital Banners & Notice Easels',
+        helper: 'addStandingBanner',
+        type: 'shared',
+        count: 11,
+        dims: '0.60–0.92 × 0.35 × 0.90–1.84m',
+        zones: { first_floor: 3, mortuary: 2, basement_service: 1, third_floor: 4, third_floor_quarters: 1 },
+        notes: '4 tall vertical pull-up/stand banners (101) + 7 notice stanchion boards (102–107).'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Manual Mechanical Typewriters',
+        helper: 'addTypewriter',
+        type: 'shared',
+        count: 11,
+        dims: '0.38 × 0.34 × 0.24m',
+        zones: { first_floor: 4, forensic_wing: 1, autopsy: 1, second_floor: 4, third_floor: 1 },
+        notes: 'Stepped charcoal chassis, chrome platen carriage, key grid & inserted white paper sheet.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Indoor Potted Foliage Planters',
+        helper: 'addPlanterBox',
+        type: 'shared',
+        count: 11,
+        dims: '0.62 × 0.62 × 1.15m',
+        zones: { first_floor: 4, inpatient_wing: 3, third_floor: 2, third_floor_solarium: 2 },
+        notes: 'Stone-trimmed square planter pot with dark soil & 3 angled botanical stems/foliage.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Reception Chrome Service Bells',
+        helper: 'addServiceBell',
+        type: 'shared',
+        count: 5,
+        dims: 'Ø0.14 × 0.10m',
+        zones: { first_floor: 2, second_floor: 1, mental_ward: 1, third_floor: 1 },
+        notes: 'Small domed brass/chrome call bell on triage, pharmacy, 2F lobby, mental ward & 3F concierge desks.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Illuminated Marine Coral Aquariums',
+        helper: 'addMarineAquarium',
+        type: 'shared',
+        count: 3,
+        dims: '2.3–2.8 × 0.72–0.85 × 1.74–1.92m',
+        zones: { first_floor: 1, third_floor_quarters: 1, third_floor_solarium: 1 },
+        notes: 'Built-in mahogany showcase tank w/ coral reef rockwork, animated instanced bubbles & underwater SpotLight.'
+      },
+      {
+        cat: 'collectibles_decor',
+        name: 'Woven Area Rugs, Crimson Runners & Ceremonial Chapel Props',
+        helper: 'inline rugs + altar cross/candlesticks + floor lamp',
+        type: 'bespoke',
+        count: 15,
+        dims: '1.4–28.5m',
+        zones: { first_floor: 3, inpatient_wing: 1, second_floor: 1, third_floor: 7, third_floor_solarium: 3 },
+        notes: 'Includes 8 woven rugs/crimson carpet runners, 1F standing brass reading lamp, 3F Chapel brass altar cross + 2 candlesticks, Auditorium stage velvet curtains (4 drapes) + giant 6.7m projection screen.'
+      },
+
+      // ---------------- ARCHITECTURAL, DOORS & WALL HARDWARE ----------------
+      {
+        cat: 'architectural_hw',
+        name: 'Room & Department Plaques',
+        helper: 'addRoomPlaque',
+        type: 'shared',
+        count: 186,
+        dims: '0.42 × 0.02 × 0.14m',
+        zones: { first_floor: 34, inpatient_wing: 31, forensic_wing: 15, ward_01: 2, ward_02: 2, prison: 11, autopsy: 2, basement: 7, mortuary: 6, basement_service: 11, second_floor: 14, mental_ward: 14, third_floor: 12, third_floor_quarters: 19, third_floor_solarium: 6 },
+        notes: 'Engraved brass/aluminum corridor signage plates above/beside doors.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Swinging Doors (Single & Double Leaf)',
+        helper: 'addSwingingDoor (+12 toilet stall doors)',
+        type: 'interact',
+        count: 145,
+        dims: '1.1–2.2 × 0.06 × 2.15–2.45m',
+        zones: { first_floor: 23, inpatient_wing: 31, forensic_wing: 9, ward_01: 4, ward_02: 4, prison: 1, autopsy: 1, basement: 2, mortuary: 4, basement_service: 6, second_floor: 11, mental_ward: 14, third_floor: 12, third_floor_quarters: 19, third_floor_solarium: 4 },
+        notes: '133 room/corridor swinging doors (many w/ glass viewports, locks & padlocked bars) + 12 restroom stall doors.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Exterior & Boarded Timber Windows',
+        helper: 'addExteriorWindow (72) / addBoardedWindow (38)',
+        type: 'shared',
+        count: 110,
+        dims: '1.8–2.2 × 0.24 × 1.5–1.85m',
+        zones: { first_floor: 2, forensic_wing: 6, ward_01: 8, ward_02: 7, prison: 11, second_floor: 8, mental_ward: 14, third_floor: 14, third_floor_quarters: 36, third_floor_solarium: 4 },
+        notes: '72 framed glazed exterior windows + 38 timber plank-boarded overlays (2F/3F) + 34 carved interior sightline windows.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Ceiling Ventilation Grilles',
+        helper: 'addCeilingVent (73) + addFVent (14) + addCellCeilingVent (6)',
+        type: 'shared',
+        count: 93,
+        dims: '0.54 × 0.54 × 0.025m',
+        zones: { first_floor: 33, inpatient_wing: 40, forensic_wing: 14, mental_ward: 6 },
+        notes: 'Louvered steel ceiling HVAC diffusers (tamper-proof mesh variant in Mental Ward cells).'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Tubular Corridor Handrails',
+        helper: 'addCorridorHandrail',
+        type: 'shared',
+        count: 47,
+        dims: '1.9–11.9 × 0.10 × 0.96m',
+        zones: { first_floor: 4, inpatient_wing: 26, forensic_wing: 6, second_floor: 5, mental_ward: 4, third_floor: 2 },
+        notes: 'Hospital wall-mounted patient grab rails with dark metal wall brackets.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Cast-Iron Wall Steam Radiators',
+        helper: 'addWallRadiator (34) + addFRadiator (3)',
+        type: 'shared',
+        count: 37,
+        dims: '0.84 × 0.16 × 0.64m',
+        zones: { first_floor: 12, inpatient_wing: 22, forensic_wing: 3 },
+        notes: '7-fin cast-iron steam radiator with top/bottom manifold pipes and brass shutoff valve.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Caged Amber Wall Bulkhead Lights',
+        helper: 'addAmberBulkhead',
+        type: 'shared',
+        count: 25,
+        dims: '0.26 × 0.14 × 0.18m',
+        zones: { ward_01: 2, ward_02: 2, prison: 2, autopsy: 1, basement: 1, mortuary: 1, second_floor: 7, mental_ward: 6, third_floor: 2, third_floor_solarium: 1 },
+        notes: 'Industrial wire-caged glass bulkhead fixture with amber PointLight.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Zone Transition Portals & Barred Cell Fronts',
+        helper: 'addDoorPortal (23) + addBarredCellFront (8)',
+        type: 'interact',
+        count: 31,
+        dims: '1.24–2.0 × 0.16 × 2.55m',
+        zones: { first_floor: 6, inpatient_wing: 1, forensic_wing: 2, ward_01: 1, ward_02: 1, prison: 9, autopsy: 1, basement: 1, mortuary: 1, basement_service: 1, second_floor: 2, mental_ward: 1, third_floor: 2, third_floor_quarters: 1, third_floor_solarium: 1 },
+        notes: '23 level-loading transition doors + 8 wrought-iron barred detention cell fronts with sliding gates.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Wall Light Switches & Hanging Corridor Signs',
+        helper: 'addWallLightSwitch (23) + addHangingSign (21)',
+        type: 'interact',
+        count: 44,
+        dims: '0.16m switch / 1.4–2.2m sign',
+        zones: { first_floor: 9, inpatient_wing: 2, forensic_wing: 2, ward_01: 1, ward_02: 1, prison: 1, autopsy: 1, basement: 1, mortuary: 1, basement_service: 4, second_floor: 5, mental_ward: 4, third_floor: 5, third_floor_quarters: 5, third_floor_solarium: 2 },
+        notes: '23 interactive toggleable breaker/rocker wall switches + 21 ceiling-hung directional signs.'
+      },
+      {
+        cat: 'architectural_hw',
+        name: 'Fire Extinguisher Cabinets, Exit Sign & Puzzle Panels',
+        helper: 'addFireCabinet (9) + addExitSign (1) + Fuse/Breaker/Keypad (3)',
+        type: 'interact',
+        count: 13,
+        dims: '0.28–0.56m',
+        zones: { first_floor: 9, inpatient_wing: 1, basement: 1, second_floor: 1, third_floor_solarium: 1 },
+        notes: '9 recessed red glass-front extinguisher cabinets, 1 glowing EXIT sign, 1 30A Breaker Cabinet (1F), 1 20A Boiler Fuse Box (B1), 1 Keypad Panel 4812 (2F).'
+      }
+    ];
+
+    // =========================================================================
+    // 2. ALL 20 KEY ITEMS DATA
+    // =========================================================================
+    const KEY_ITEMS = [
+      { id: 'item_crucifix', name: 'Brass Crucifix', arch: 'crucifix', zone: '1F Core', place: 'Staff Locker Room B-12 (Open Locker Shelf) · (16.34, 0.97, 15.46)', purpose: 'Hold / press [C] to ward off Marbas' },
+      { id: 'item_opd_key', name: 'OPD Room Key', arch: 'brass_key', zone: '1F Core', place: 'Lobby Reception Desk · (1.85, 0.83, 8.68)', purpose: 'Unlocks OPD Exam Suite (West Outpatient Wing)' },
+      { id: 'item_ward1_key', name: 'Ward 01 Key', arch: 'brass_key', zone: '1F Core', place: 'OPD Clinic Desk · (-7.35, 0.83, 3.36)', purpose: 'Unlocks Ward 01 Male (South-West Wing)' },
+      { id: 'item_nurses_card', name: 'Nurses’ Station Keycard', arch: 'keycard', zone: '1F Ward 01', place: 'Ward 01 Male Desk · (8.80, 0.83, 3.90)', purpose: 'Unlocks Nurses’ Station Records (East of Reception)' },
+      { id: 'item_ward2_key', name: 'Ward 02 Key', arch: 'brass_key', zone: '1F Core', place: 'Nurses’ Station Desk · (9.85, 0.83, 3.48)', purpose: 'Unlocks Ward 02 Female (South-East Wing)' },
+      { id: 'item_restricted_key', name: 'Restricted Wing Key', arch: 'brass_key', zone: '1F Core', place: 'Nurses’ Station Desk · (10.15, 0.83, 3.68)', purpose: 'Unlocks Restricted Forensic Corridor Double Door' },
+      { id: 'item_med_card', name: 'Medicine Storage Keycard', arch: 'keycard', zone: '1F Ward 02', place: 'Ward 02 Female Desk · (-8.80, 0.83, 3.90)', purpose: 'Unlocks Medicine Storage Room 01 (NW Cross-Corridor)' },
+      { id: 'item_autopsy_key', name: '2F Surgery OR-1 Passkey', arch: 'brass_key', zone: '1F Core', place: 'Medicine Storage Room 01 Desk · (-11.55, 0.83, -3.90)', purpose: 'Unlocks 2F Surgery Suite (OR-1 & Room Z) w/ Keypad 4812' },
+      { id: 'item_boiler_fuse', name: '20A Boiler Circuit Fuse', arch: 'fuse', zone: '1F Core', place: 'Medicine Storage Room 01 Desk · (-11.82, 0.83, -3.65)', purpose: 'Restores power in Basement Boiler Plant & Thorne’s Lab' },
+      { id: 'item_relay_fuse', name: '30A Main Relay Fuse', arch: 'fuse', zone: '1F Core', place: 'Medicine Storage Room 01 Desk · (-11.32, 0.83, -3.75)', purpose: 'Installs in Rear Doctor Foyer Breaker Cabinet' },
+      { id: 'item_elevator_key', name: '2F Elevator Override Key', arch: 'brass_key', zone: '1F Core', place: 'Power & Utility Plant Workbench · (23.40, 0.89, -0.10)', purpose: 'Unlocks Floor 2 on the Patient Elevator Panel' },
+      { id: 'item_prison_key', name: 'Prisoner Block Gate Key', arch: 'brass_key', zone: '1F Inpatient', place: 'Patient Room 7 Nightstand · (-8.62, 0.76, eNsZ+0.14)', purpose: 'Unlocks Detention Block (Forensic Wing)' },
+      { id: 'item_heavy_torch', name: 'Heavy Inspection Torch [Q]', arch: 'torch', zone: '1F Prison', place: 'Prison Guard Booth Desk · (-15.45, 0.83, -2.55)', purpose: 'High-output inspection beam toggleable via [Q]' },
+      { id: 'item_mortuary_key', name: 'Mortuary 01 Key', arch: 'brass_key', zone: '1F Autopsy', place: 'Autopsy OR-1 Desk · (8.35, 0.83, 2.40)', purpose: 'Unlocks Mortuary 01 (Beyond B1-East 1974 Wall)' },
+      { id: 'item_surgical_records', name: 'Elizabeth’s Surgical Records (1978)', arch: 'records', zone: '1F Autopsy', place: 'Autopsy Specimen Counter · (-0.40, 0.89, 2.20)', purpose: 'Evidence of unauthorized craniotomy & blackout cover-up' },
+      { id: 'item_cold_key', name: 'Cold Storage Key', arch: 'brass_key', zone: 'B1 Mortuary', place: 'Mortuary Reception / Prep Desk · (-68.65, 0.83, 5.60)', purpose: 'Unlocks Cold Storage (-18°C)' },
+      { id: 'item_exit_key', name: 'Main Entrance Exit Key', arch: 'brass_key', zone: 'B1 Mortuary', place: 'Cold Storage (-18°C) Desk · (-62.65, 0.83, 13.60)', purpose: 'Unlocks Floor 1X South Main Entrance Exit' },
+      { id: 'item_2f_director_key', name: 'Suite 203 Nursing Admin Brass Key', arch: 'brass_key', zone: '2F Admin/OB', place: 'Dr. Mercer’s Office (206) Desk · (21.05, 0.84, -6.62)', purpose: 'Unlocks Nursing Administration (Suite 203, Floor 2X)' },
+      { id: 'item_3f_quarters_key', name: 'Superintendent’s Quarters Key', arch: 'brass_key', zone: '3F Exec', place: 'Dr. Thorne’s Executive Desk · (0.22, 0.84, -13.22)', purpose: 'Unlocks Supt. Dr. Thorne’s Private Living Quarters (3F)' }
+    ];
+
+    // =========================================================================
+    // 3. CUSTOM GLB ASSET MANIFEST (88 DEDUPLICATED ASSETS)
+    // =========================================================================
+    const GLB_MANIFEST = [
+      // TIER 1 (14 HIGH FREQUENCY CORE)
+      { tier: 'T1', path: 'furniture/chair_wooden.glb', count: 115, dims: '0.54 × 0.54 × 0.90', pivot: 'Bottom-Center (y=0)', tris: '700–1,200', notes: 'Clean upright chair; +Z forward.' },
+      { tier: 'T1', path: 'furniture/hospital_bed.glb', count: 82, dims: '1.10 × 2.15 × 0.95', pivot: 'Bottom-Center (y=0)', tris: '1,800–3,000', notes: 'Optional child Blanket_Messy toggle; albedo <= #B8B8B8.' },
+      { tier: 'T1', path: 'furniture/desk_office_lamp.glb', count: 72, dims: '1.50 × 0.78 × 0.82', pivot: 'Bottom-Center (y=0)', tris: '1,400–2,400', notes: 'Top plane at y=0.83m; optional Lamp_Shade emissive node.' },
+      { tier: 'T1', path: 'furniture/nightstand_pitcher.glb', count: 64, dims: '0.52 × 0.52 × 0.76', pivot: 'Bottom-Center (y=0)', tris: '800–1,400', notes: 'Top surface at y=0.76m for notes/keys/magazines.' },
+      { tier: 'T1', path: 'clinical/privacy_curtain.glb', count: 49, dims: '2.20 × 0.12 × 2.52', pivot: 'Top/Bottom Center', tris: '600–1,200', notes: 'Scale X for 1.4–3.2m spans or split rail + curtain.' },
+      { tier: 'T1', path: 'furniture/medical_cabinet.glb', count: 38, dims: '1.04 × 0.44 × 1.88', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,200', notes: 'Glass_Doors transparent (depthWrite:false), bottles inside.' },
+      { tier: 'T1', path: 'furniture/waiting_bench.glb', count: 37, dims: '2.00 × 0.62 × 0.88', pivot: 'Bottom-Center (y=0)', tris: '900–1,500', notes: 'Seat top y=0.48m; stretch-friendly ends or 1.8/2.2m variants.' },
+      { tier: 'T1', path: 'clinical/iv_stand.glb', count: 34, dims: '0.48 × 0.48 × 1.88', pivot: 'Bottom-Center (y=0)', tris: '600–1,100', notes: 'Caster base + hanging semi-translucent saline IV bag.' },
+      { tier: 'T1', path: 'furniture/supply_shelves.glb', count: 34, dims: '2.60 × 0.54 × 2.80', pivot: 'Bottom-Center (y=0)', tris: '1,500–2,800', notes: 'Modular 1.4m bay + end-frame or 2.6m/4.4m spans.' },
+      { tier: 'T1', path: 'furniture/chair_overturned.glb', count: 32, dims: '0.62 × 0.88 × 0.54', pivot: 'Bottom-Center (y=0)', tris: '700–1,200', notes: 'Pre-toppled variant matching existing footprint (or rotate chair_wooden).' },
+      { tier: 'T1', path: 'furniture/filing_cabinet_4dr.glb', count: 30, dims: '0.52 × 0.64 × 1.38', pivot: 'Bottom-Center (y=0)', tris: '800–1,400', notes: 'Top at y=1.38m (batteries sit at y=1.49m in Nurses Stn).' },
+      { tier: 'T1', path: 'clinical/wheelchair.glb', count: 14, dims: '0.68 × 0.92 × 0.96', pivot: 'Bottom-Center (y=0)', tris: '1,800–3,200', notes: 'Push root Group into displaceableProps[] for push physics.' },
+      { tier: 'T1', path: 'clinical/diagnostic_trolley.glb', count: 13, dims: '0.86 × 0.52 × 0.92', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,000', notes: '2-tier stainless rolling cart w/ tray & bottles.' },
+      { tier: 'T1', path: 'clinical/ecg_cart.glb', count: 13, dims: '0.64 × 0.56 × 1.24', pivot: 'Bottom-Center (y=0)', tris: '1,600–2,600', notes: 'Named Screen_Face node with clean UVs for live ECG texture.' },
+
+      // TIER 2 (28 PROPS, COLLECTIBLES, MEDIA & SANITARY)
+      { tier: 'T2', path: 'media/framed_poster.glb', count: 93, dims: '0.76 × 0.04 × 1.02', pivot: 'Back-Center (z=0)', tris: '120–240', notes: 'Named Art_Face node w/ planar UVs for /assets/paintings/*.jpg.' },
+      { tier: 'T2', path: 'media/magazine_prop.glb', count: 90, dims: '0.24 × 0.31 × 0.012', pivot: 'Bottom-Center (y=0)', tris: '60–120', notes: 'Named Cover_Face node for /assets/magazines/magazine01..25.jpg.' },
+      { tier: 'T2', path: 'items/lore_note.glb', count: 43, dims: '0.24 × 0.30 × 0.015', pivot: 'Bottom-Center (y=0)', tris: '150–300', notes: 'Interactive pickup; keep registerInteractable bbox.' },
+      { tier: 'T2', path: 'sanitary/sink_mirror.glb', count: 41, dims: '0.64 × 0.48 × 1.80', pivot: 'Back-Floor (y=0, z=0)', tris: '1,000–1,800', notes: 'Mount flush to wall; shiny chrome Mirror_Glass node.' },
+      { tier: 'T2', path: 'items/nicd_battery.glb', count: 37, dims: '0.14 × 0.08 × 0.07', pivot: 'Bottom-Center (y=0)', tris: '150–300', notes: 'Yellow/black Betamovie cell; subtle Emissive_LED dot.' },
+      { tier: 'T2', path: 'arch/wall_radiator.glb', count: 37, dims: '0.84 × 0.16 × 0.64', pivot: 'Bottom-Back (y=0, z=0)', tris: '800–1,400', notes: 'Cast-iron 7-fin radiator w/ brass valve.' },
+      { tier: 'T2', path: 'props/rotary_phone.glb', count: 29, dims: '0.22 × 0.24 × 0.16', pivot: 'Bottom-Center (y=0)', tris: '500–900', notes: '1980s cradle phone + coiled cord.' },
+      { tier: 'T2', path: 'arch/amber_bulkhead.glb', count: 25, dims: '0.26 × 0.14 × 0.18', pivot: 'Back-Center (z=0)', tris: '350–650', notes: 'Caged glass housing; Glass_Bulb emissive material.' },
+      { tier: 'T2', path: 'media/wall_glued_poster.glb', count: 24, dims: '0.68 × 0.01 × 0.96', pivot: 'Back-Center (z=0)', tris: '80–160', notes: 'Slightly curled paper corner; Art_Face UVs for PNG alpha.' },
+      { tier: 'T2', path: 'sanitary/toilet_porcelain.glb', count: 24, dims: '0.46 × 0.68 × 0.82', pivot: 'Bottom-Back (y=0, z=0)', tris: '900–1,600', notes: 'Standard hospital flush toilet.' },
+      { tier: 'T2', path: 'arch/light_switch.glb', count: 23, dims: '0.14 × 0.06 × 0.20', pivot: 'Back-Center (z=0)', tris: '120–240', notes: 'Named Lever_Switch pivot + Emissive_LED toggle node.' },
+      { tier: 'T2', path: 'arch/hanging_sign.glb', count: 21, dims: '1.80 × 0.06 × 0.36', pivot: 'Top-Center (y=max)', tris: '200–400', notes: 'Named Face_Front / Face_Back for text CanvasTexture.' },
+      { tier: 'T2', path: 'props/trash_bin_urn.glb', count: 20, dims: 'Ø0.34 × 0.62', pivot: 'Bottom-Center (y=0)', tris: '400–700', notes: 'Sand-top brushed steel waste urn.' },
+      { tier: 'T2', path: 'media/corkboard_wall.glb', count: 17, dims: '1.20 × 0.04 × 0.82', pivot: 'Back-Center (z=0)', tris: '200–500', notes: 'Named Art_Face for pinned memos; Chalk_Tray optional.' },
+      { tier: 'T2', path: 'clinical/stainless_table.glb', count: 16, dims: '1.96 × 0.92 × 0.88', pivot: 'Bottom-Center (y=0)', tris: '700–1,200', notes: 'Top plane at y=0.88m for surgical trays/records.' },
+      { tier: 'T2', path: 'clinical/mayo_tray.glb', count: 14, dims: '0.58 × 0.44 × 0.96', pivot: 'Bottom-Center (y=0)', tris: '800–1,400', notes: 'Wheeled stainless tray w/ surgical tools on top.' },
+      { tier: 'T2', path: 'items/brass_key.glb', count: 13, dims: '0.14 × 0.06 × 0.02', pivot: 'Bottom-Center (y=0)', tris: '250–450', notes: 'Key + leather/brass tag fob.' },
+      { tier: 'T2', path: 'media/standing_banner.glb', count: 11, dims: '0.80 × 0.35 × 1.84', pivot: 'Bottom-Center (y=0)', tris: '350–650', notes: 'Provide large (1.84m) & notice (0.90m) or scale; Art_Face UVs.' },
+      { tier: 'T2', path: 'props/typewriter.glb', count: 11, dims: '0.38 × 0.34 × 0.24', pivot: 'Bottom-Center (y=0)', tris: '900–1,600', notes: '1970s IBM/Royal manual typewriter w/ paper sheet.' },
+      { tier: 'T2', path: 'props/planter_box.glb', count: 11, dims: '0.62 × 0.62 × 1.15', pivot: 'Bottom-Center (y=0)', tris: '600–1,200', notes: 'Stone/concrete pot + alpha foliage cards.' },
+      { tier: 'T2', path: 'sanitary/bathtub_castiron.glb', count: 11, dims: '1.78 × 0.84 × 0.64', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,000', notes: 'Enamel tub + brass valves.' },
+      { tier: 'T2', path: 'arch/fire_cabinet.glb', count: 9, dims: '0.28 × 0.14 × 0.66', pivot: 'Back-Center (z=0)', tris: '400–800', notes: 'Red steel box, glass door & inner extinguisher cylinder.' },
+      { tier: 'T2', path: 'clinical/exam_couch.glb', count: 8, dims: '0.82 × 1.92 × 0.78', pivot: 'Bottom-Center (y=0)', tris: '1,100–1,800', notes: 'Includes attached paper roll & small step stool.' },
+      { tier: 'T2', path: 'sanitary/male_urinal.glb', count: 6, dims: '0.42 × 0.36 × 0.88', pivot: 'Back-Center (z=0)', tris: '500–900', notes: 'Porcelain urinal w/ chrome flush valve.' },
+      { tier: 'T2', path: 'props/service_bell.glb', count: 5, dims: 'Ø0.14 × 0.10', pivot: 'Bottom-Center (y=0)', tris: '200–350', notes: 'Desk call bell.' },
+      { tier: 'T2', path: 'items/keycard.glb', count: 2, dims: '0.10 × 0.06 × 0.01', pivot: 'Bottom-Center (y=0)', tris: '80–150', notes: 'Magnetic stripe hospital ID keycard.' },
+      { tier: 'T2', path: 'items/circuit_fuse.glb', count: 2, dims: '0.14 × 0.06 × 0.06', pivot: 'Bottom-Center (y=0)', tris: '200–400', notes: 'Glass/brass cylindrical 20A/30A cartridge fuse.' },
+      { tier: 'T2', path: 'items/torch_crucifix_dossier.glb', count: 3, dims: '0.18–0.32m', pivot: 'Bottom-Center (y=0)', tris: '300–700', notes: 'Split into 3 files: heavy_torch.glb, brass_crucifix.glb, surgical_records.glb.' },
+
+      // TIER 3 (22 INDUSTRIAL, DETENTION, UTILITY & MORGUE)
+      { tier: 'T3', path: 'storage/specimen_shelf.glb', count: 14, dims: '1.35 × 0.42 × 1.95', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,400', notes: '4 steel shelves + instanced/merged specimen jars.' },
+      { tier: 'T3', path: 'storage/pallet_crate_stack.glb', count: 13, dims: '1.22 × 1.05 × 1.15', pivot: 'Bottom-Center (y=0)', tris: '700–1,400', notes: '1-tier & 2-tier crate stack variants.' },
+      { tier: 'T3', path: 'clinical/gurney_tipped.glb', count: 13, dims: '1.96 × 0.88 × 0.78', pivot: 'Bottom-Center (y=0)', tris: '1,400–2,400', notes: 'Pre-tipped broken stretcher matching floor collider.' },
+      { tier: 'T3', path: 'storage/industrial_rack.glb', count: 12, dims: '3.80 × 0.88 × 2.40', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,200', notes: 'Heavy steel beams + archive banker boxes.' },
+      { tier: 'T3', path: 'industrial/steel_drum.glb', count: 9, dims: 'Ø0.58 × 0.88', pivot: 'Bottom-Center (y=0)', tris: '400–700', notes: '55-gal ribbed drum (material tint or red/blue/black variants).' },
+      { tier: 'T3', path: 'industrial/switchgear_cabinet.glb', count: 7, dims: '1.36 × 0.86 × 2.38', pivot: 'Bottom-Center (y=0)', tris: '900–1,600', notes: 'Industrial steel breaker cabinet w/ analog meters & hazard stripe.' },
+      { tier: 'T3', path: 'sanitary/prison_combo_unit.glb', count: 8, dims: '0.54 × 0.72 × 0.94', pivot: 'Bottom-Back (y=0, z=0)', tris: '700–1,200', notes: 'Brushed stainless prison cell toilet + sink unit.' },
+      { tier: 'T3', path: 'furniture/prison_bunk.glb', count: 7, dims: '0.88 × 1.98 × 0.62', pivot: 'Bottom-Center (y=0)', tris: '400–800', notes: 'Cast concrete bunk w/ thin mattress pad & pillow.' },
+      { tier: 'T3', path: 'furniture/psych_bed_restraint.glb', count: 7, dims: '1.08 × 2.08 × 0.72', pivot: 'Bottom-Center (y=0)', tris: '1,400–2,200', notes: 'Bolted bed plinth w/ leather cuffs & stained blanket.' },
+      { tier: 'T3', path: 'sanitary/seclusion_sanitary.glb', count: 6, dims: '0.56 × 0.68 × 0.92', pivot: 'Bottom-Back (y=0, z=0)', tris: '700–1,100', notes: 'Anti-ligature sloped steel unit for Cells 2B-1..6.' },
+      { tier: 'T3', path: 'furniture/bolted_cell_desk.glb', count: 6, dims: '0.86 × 0.48 × 0.75', pivot: 'Bottom-Center (y=0)', tris: '800–1,400', notes: 'Integrated swivel stool, steel tray & cup.' },
+      { tier: 'T3', path: 'industrial/drum_washer.glb', count: 4, dims: '1.38 × 1.18 × 1.62', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,200', notes: 'Commercial stainless laundry extractor w/ glass porthole.' },
+      { tier: 'T3', path: 'mortuary/freezer_bank_3x3.glb', count: 3, dims: '3.60 × 0.90 × 2.75', pivot: 'Bottom-Center (y=0)', tris: '2,200–3,800', notes: '9-compartment brushed steel morgue refrigerator wall.' },
+      { tier: 'T3', path: 'industrial/hand_truck.glb', count: 3, dims: '0.48 × 0.52 × 1.18', pivot: 'Bottom-Center (y=0)', tris: '500–900', notes: 'Warehouse hand trolley w/ rubber tires.' },
+      { tier: 'T3', path: 'clinical/plasma_fridge.glb', count: 3, dims: '0.86 × 0.78 × 1.98', pivot: 'Bottom-Center (y=0)', tris: '1,000–1,800', notes: 'Glass-front medical blood bank refrigerator w/ shelves.' },
+      { tier: 'T3', path: 'industrial/steam_boiler.glb', count: 2, dims: '2.10 × 2.80 × 2.35', pivot: 'Bottom-Center (y=0)', tris: '2,400–4,200', notes: 'Riveted iron horizontal drum boiler w/ gauges & flue.' },
+      { tier: 'T3', path: 'industrial/transformer_unit.glb', count: 2, dims: '2.10 × 1.32 × 1.68', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,000', notes: 'Step-down transformer w/ ceramic HV bushings & yellow pad.' },
+      { tier: 'T3', path: 'industrial/mechanic_workbench.glb', count: 2, dims: '2.40 × 0.86 × 0.88', pivot: 'Bottom-Center (y=0)', tris: '900–1,600', notes: 'Timber bench w/ cast-iron vise; top at y=0.88m.' },
+      { tier: 'T3', path: 'storage/pigeonhole_rack.glb', count: 2, dims: '2.30 × 0.34 × 2.10', pivot: 'Bottom-Center (y=0)', tris: '800–1,400', notes: 'Patient chart cubby organizer w/ protruding files.' },
+      { tier: 'T3', path: 'industrial/linen_cart_canvas.glb', count: 2, dims: '1.20 × 0.87 × 0.92', pivot: 'Bottom-Center (y=0)', tris: '600–1,000', notes: 'Rolling hospital canvas laundry hamper cart.' },
+      { tier: 'T3', path: 'industrial/o2_cylinder_rack.glb', count: 2, dims: '2.10 × 0.55 × 1.55', pivot: 'Bottom-Center (y=0)', tris: '1,000–1,800', notes: 'Teal compressed O2 tanks w/ brass regulators (single & 6-tank).' },
+      { tier: 'T3', path: 'arch/interactive_panels_3x.glb', count: 3, dims: '0.28–0.65m', pivot: 'Back-Center (z=0)', tris: '400–900', notes: '3 files: breaker_cabinet.glb, fuse_box.glb, keypad_4812.glb (keep Fuse_Slot & Emissive_LED).' },
+
+      // TIER 4 (24 HERO & ROOM-UNIQUE ASSETS)
+      { tier: 'T4', path: 'hero/auditorium_chair.glb', count: 48, dims: '0.68 × 0.60 × 0.96', pivot: 'Bottom-Center (y=0)', tris: '900–1,500', notes: 'Velvet theater seat w/ folding tablet arm (shared template!).' },
+      { tier: 'T4', path: 'hero/backup_generator.glb', count: 1, dims: '2.10 × 1.40 × 1.72', pivot: 'Bottom-Center (y=0)', tris: '3,500–6,000', notes: 'Hero 1F machine: Start_Lever pivot + Status_LEDs.' },
+      { tier: 'T4', path: 'hero/marine_aquarium.glb', count: 3, dims: '2.60 × 0.78 × 1.82', pivot: 'Bottom-Center (y=0)', tris: '2,200–3,800', notes: 'Cabinet + coral rocks + Glass_Pane; bubbles stay procedural.' },
+      { tier: 'T4', path: 'hero/xray_lightbox_wall.glb', count: 7, dims: '1.22 × 0.08 × 0.82', pivot: 'Back-Center (z=0)', tris: '200–400', notes: 'Screen_Face node mapped to X-ray film texture.' },
+      { tier: 'T4', path: 'hero/nursery_incubator.glb', count: 4, dims: '0.96 × 0.62 × 1.24', pivot: 'Bottom-Center (y=0)', tris: '1,400–2,400', notes: '2F Newborn Nursery bassinet w/ clear hinged hood.' },
+      { tier: 'T4', path: 'hero/canteen_craft_tables.glb', count: 8, dims: '1.5–2.6 × 1.0 × 0.76', pivot: 'Bottom-Center (y=0)', tris: '600–1,200', notes: '3 files: canteen_table.glb, ot_craft_table.glb, folding_table.glb.' },
+      { tier: 'T4', path: 'hero/counters_lobby_dispensary.glb', count: 4, dims: '2.6–4.2 × 0.75 × 1.04', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,200', notes: '2F Check-in, 3F Concierge, 3F Pharmacy & B1-E Break Counter w/ Coffee Urn.' },
+      { tier: 'T4', path: 'hero/locker_banks.glb', count: 3, dims: '1.2–3.8 × 0.56 × 1.96', pivot: 'Bottom-Center (y=0)', tris: '1,200–2,400', notes: '1F Locker B-12 (open door), Doctors’ Lounge louvered wood bank, B1-E steel bank.' },
+      { tier: 'T4', path: 'hero/xray_gantry_forensic.glb', count: 1, dims: '2.20 × 1.60 × 2.95', pivot: 'Bottom-Center (y=0)', tris: '2,800–4,500', notes: 'Ceiling-rail overhead X-ray tube arm + leaded operator partition.' },
+      { tier: 'T4', path: 'hero/centrifuge_microscope.glb', count: 1, dims: '0.80 × 0.55 × 0.48', pivot: 'Bottom-Center (y=0)', tris: '900–1,600', notes: 'Tabletop crossmatch lab centrifuge & binocular microscope.' },
+      { tier: 'T4', path: 'hero/ect_table_console.glb', count: 1, dims: '1.10 × 2.35 × 0.96', pivot: 'Bottom-Center (y=0)', tris: '2,000–3,400', notes: 'Mental Ward padded ECT table w/ 3 straps + wheeled dial console.' },
+      { tier: 'T4', path: 'hero/eeg_console_chair.glb', count: 1, dims: '2.10 × 0.65 × 1.45', pivot: 'Bottom-Center (y=0)', tris: '1,800–3,000', notes: '2F EEG control desk w/ Screen_Face + pediatric/adult restraint chair.' },
+      { tier: 'T4', path: 'hero/crt_tv_and_monitors.glb', count: 2, dims: '0.78–1.80m', pivot: 'Bottom-Center (y=0)', tris: '1,000–2,000', notes: 'Mental Ward rolling CRT TV stand + Prison 3-Screen CRT surveillance desk.' },
+      { tier: 'T4', path: 'hero/incinerator_furnace.glb', count: 1, dims: '2.80 × 1.85 × 3.55', pivot: 'Bottom-Center (y=0)', tris: '2,200–3,800', notes: 'Brick B1 furnace w/ glowing Ember_Slit + steel flue + ash cart.' },
+      { tier: 'T4', path: 'hero/mortuary_body_hoist.glb', count: 1, dims: '3.20 × 1.20 × 3.45', pivot: 'Top/Ceiling Center', tris: '1,400–2,600', notes: 'Overhead I-beam track, 3 chain trolleys & shrouded body tray.' },
+      { tier: 'T4', path: 'hero/hoist_motors_3f.glb', count: 1, dims: '3.80 × 1.80 × 2.10', pivot: 'Bottom-Center (y=0)', tris: '2,500–4,200', notes: '3F Elevator Machine Room twin drum winches + relay control bank.' },
+      { tier: 'T4', path: 'hero/chapel_altar_set.glb', count: 1, dims: '4.40 × 1.90 × 2.10', pivot: 'Bottom-Center (y=0)', tris: '1,800–3,200', notes: 'Mahogany dais, crimson altar cloth, gold cross & pair of candlesticks.' },
+      { tier: 'T4', path: 'hero/boardroom_library_tables.glb', count: 2, dims: '1.75 × 4.40 × 0.78', pivot: 'Bottom-Center (y=0)', tris: '1,400–2,400', notes: '3F Boardroom 4.4m table + Library 3.4m table w/ green banker lamps.' },
+      { tier: 'T4', path: 'hero/lounge_sofa_lshape.glb', count: 2, dims: '2.45 × 0.92 × 0.82', pivot: 'Bottom-Center (y=0)', tris: '1,600–2,800', notes: '1F Doctors’ Lounge tufted oxblood leather sofas + brass reading lamp.' },
+      { tier: 'T4', path: 'hero/supt_bedroom_kitchen.glb', count: 1, dims: '1.76–3.40m', pivot: 'Bottom-Center (y=0)', tris: '2,400–4,000', notes: '3F Supt. Master Bed, mahogany dresser, parlor table & kitchenette counter/fridge/stove.' },
+      { tier: 'T4', path: 'hero/projector_lectern_3f.glb', count: 2, dims: '0.78 × 0.58 × 1.32', pivot: 'Bottom-Center (y=0)', tris: '1,500–2,600', notes: 'Rolling 16mm carousel slide projector cart + walnut speaker lectern w/ mic.' },
+      { tier: 'T4', path: 'hero/triple_scrub_sink.glb', count: 1, dims: '3.10 × 0.72 × 1.15', pivot: 'Bottom-Back (y=0, z=0)', tris: '1,200–2,000', notes: 'Autopsy OR-1 3-bay stainless surgical scrub station w/ knee pedals.' },
+      { tier: 'T4', path: 'hero/water_cooler_1f.glb', count: 1, dims: '0.38 × 0.38 × 1.34', pivot: 'Bottom-Center (y=0)', tris: '600–1,100', notes: '1F Lobby white steel dispenser + translucent blue 5-gal jug.' },
+      { tier: 'T4', path: 'hero/microfilm_reader.glb', count: 1, dims: '0.56 × 0.46 × 0.62', pivot: 'Bottom-Center (y=0)', tris: '800–1,400', notes: 'B1-East Records Vault 1970s microfilm viewer w/ backlit Screen_Face.' }
+    ];
+
+    // =========================================================================
+    // 4. RENDER LOGIC
+    // =========================================================================
+    const totalPlacedHelpers = 904; // shared furniture/decor/collectible props (excl. walls/lights/lintels/plaques)
+    const uniqueGlbCore = GLB_MANIFEST.filter(g => g.tier !== 'T4').length;
+    const uniqueGlbHero = GLB_MANIFEST.filter(g => g.tier === 'T4').length;
+
+    const kpiGrid = document.getElementById('kpiGrid');
+    kpiGrid.innerHTML = [
+      { label: 'Furniture & Prop Placements', value: '1,046+', note: '904 shared + ~142 bespoke room units' },
+      { label: 'Shared Core Types', value: '52', note: 'Chairs (115), Beds (82), Desks (72), Posters (93)...' },
+      { label: 'Collectibles & Key Items', value: '100', note: '20 Key Items + 43 Notes + 37 Batteries' },
+      { label: 'Unique GLBs Needed (Core)', value: uniqueGlbCore, note: 'Covers ~85%+ of all instances via clone()' },
+      { label: 'Hero / Unique GLBs (Tier 4)', value: uniqueGlbHero, note: `${GLB_MANIFEST.length} total GLBs for 100% replacement` }
+    ].map(k => `
+      <div class="kpi-card">
+        <div class="kpi-label">${k.label}</div>
+        <div class="kpi-value mono">${k.value}</div>
+        <div class="kpi-note">${k.note}</div>
+      </div>
+    `).join('');
+
+    // Populate Zone Filter Select
+    const zoneSelect = document.getElementById('zoneFilter');
+    Object.entries(ZONES).forEach(([id, label]) => {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = label;
+      zoneSelect.appendChild(opt);
+    });
+
+    // Populate Category Filter Buttons
+    let activeCat = 'all';
+    const catFilters = document.getElementById('catFilters');
+    CATEGORIES.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'filter-btn' + (c.id === 'all' ? ' active' : '');
+      btn.textContent = c.label;
+      btn.dataset.cat = c.id;
+      btn.addEventListener('click', () => {
+        activeCat = c.id;
+        catFilters.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderInventory();
+      });
+      catFilters.appendChild(btn);
+    });
+
+    const invSearch = document.getElementById('invSearch');
+    invSearch.addEventListener('input', renderInventory);
+    zoneSelect.addEventListener('change', renderInventory);
+
+    function renderInventory() {
+      const query = invSearch.value.trim().toLowerCase();
+      const zoneId = zoneSelect.value;
+      const container = document.getElementById('inventoryContainer');
+
+      const filtered = INVENTORY.filter(item => {
+        if (activeCat !== 'all' && item.cat !== activeCat) return false;
+        if (zoneId !== 'all' && !(item.zones[zoneId] > 0)) return false;
+        if (query) {
+          const hay = `${item.name} ${item.helper} ${item.notes} ${Object.keys(item.zones).map(z => ZONES[z]).join(' ')}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">No furniture or items match your current filter.</div>`;
+        return;
+      }
+
+      const grouped = new Map();
+      CATEGORIES.filter(c => c.id !== 'all').forEach(c => grouped.set(c.id, []));
+      filtered.forEach(item => grouped.get(item.cat)?.push(item));
+
+      let html = '';
+      for (const c of CATEGORIES) {
+        if (c.id === 'all') continue;
+        const rows = grouped.get(c.id) || [];
+        if (!rows.length) continue;
+
+        const sumCount = rows.reduce((acc, r) => acc + (zoneId === 'all' ? r.count : (r.zones[zoneId] || 0)), 0);
+
+        html += `
+          <div class="cat-section">
+            <div class="cat-header">
+              <div class="cat-title-wrap">
+                <h2 class="cat-title">${c.label}</h2>
+                <span class="cat-count mono">${sumCount} ${zoneId === 'all' ? 'total' : 'in ' + ZONES[zoneId]}</span>
+              </div>
+              <span class="cat-desc">${rows.length} item ${rows.length === 1 ? 'type' : 'types'}</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Furniture / Item</th>
+                    <th style="text-align:right">Count</th>
+                    <th>Type</th>
+                    <th>Size (W &times; D &times; H)</th>
+                    <th>Zone Breakdown</th>
+                    <th>Procedural Makeup / Details</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(r => {
+                    const shownCount = zoneId === 'all' ? r.count : (r.zones[zoneId] || 0);
+                    const badgeClass = r.type === 'shared' ? 'badge-shared' : r.type === 'interact' ? 'badge-interact' : 'badge-bespoke';
+                    const badgeText = r.type === 'shared' ? 'Shared Helper' : r.type === 'interact' ? 'Interactable' : 'Bespoke Inline';
+                    const zoneChips = Object.entries(r.zones)
+                      .filter(([z]) => zoneId === 'all' || z === zoneId)
+                      .map(([z, n]) => `<span class="zone-chip">${ZONES[z]}: <strong class="mono">${n}</strong></span>`)
+                      .join('');
+                    return `
+                      <tr>
+                        <td>
+                          <div class="item-name">${r.name}</div>
+                          <div class="item-helper mono">${r.helper}</div>
+                        </td>
+                        <td class="num-cell mono">${shownCount}</td>
+                        <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+                        <td class="mono" style="white-space:nowrap;font-size:12px;">${r.dims}</td>
+                        <td><div class="zone-chips">${zoneChips}</div></td>
+                        <td style="color:var(--text-muted);font-size:12.5px;">${r.notes}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    // Render Key Items
+    document.getElementById('keyItemsBody').innerHTML = KEY_ITEMS.map((k, idx) => `
+      <tr>
+        <td class="mono" style="color:var(--text-muted);">${String(idx + 1).padStart(2, '0')}</td>
+        <td>
+          <div class="item-name">${k.name}</div>
+          <div class="item-helper mono">${k.id}</div>
+        </td>
+        <td><span class="badge badge-shared mono">${k.arch}</span></td>
+        <td style="white-space:nowrap;"><span class="zone-chip"><strong>${k.zone}</strong></span></td>
+        <td class="mono" style="font-size:12px;">${k.place}</td>
+        <td style="color:var(--text-muted);">${k.purpose}</td>
+      </tr>
+    `).join('');
+
+    // Render GLB Manifest
+    let activeTier = 'all';
+    const tierFilters = document.getElementById('tierFilters');
+    const glbSearch = document.getElementById('glbSearch');
+
+    tierFilters.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTier = btn.dataset.tier;
+        tierFilters.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderGlbManifest();
+      });
+    });
+    glbSearch.addEventListener('input', renderGlbManifest);
+
+    function renderGlbManifest() {
+      const q = glbSearch.value.trim().toLowerCase();
+      const rows = GLB_MANIFEST.filter(g => {
+        if (activeTier !== 'all' && g.tier !== activeTier) return false;
+        if (q) {
+          const hay = `${g.path} ${g.tier} ${g.dims} ${g.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('glbShownCount').textContent = `${rows.length} Unique GLBs`;
+      document.getElementById('glbManifestBody').innerHTML = rows.map(g => {
+        const cls = g.tier === 'T1' ? 'badge-tier1' : g.tier === 'T2' ? 'badge-tier2' : g.tier === 'T3' ? 'badge-tier3' : 'badge-tier4';
+        return `
+          <tr>
+            <td><span class="badge ${cls} mono">${g.tier}</span></td>
+            <td class="mono" style="font-size:12px;font-weight:600;">${g.path}</td>
+            <td class="num-cell mono">${g.count}</td>
+            <td class="mono" style="font-size:12px;white-space:nowrap;">${g.dims}</td>
+            <td style="font-size:12px;white-space:nowrap;">${g.pivot}</td>
+            <td class="mono" style="font-size:12px;white-space:nowrap;">${g.tris}</td>
+            <td style="color:var(--text-muted);font-size:12.5px;">${g.notes}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Navigation Tabs
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const view = tab.dataset.view;
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${view}`));
+      });
+    });
+
+    // Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    });
+
+    renderInventory();
+    renderGlbManifest();
+  </script>
+</body>
+</html>
